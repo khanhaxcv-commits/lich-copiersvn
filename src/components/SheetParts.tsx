@@ -84,7 +84,7 @@ function CompanyCentered() {
         </div>
         <div className="mt-[9px] flex items-center gap-3 leading-none" style={{ width: 385 }}>
           <span className="h-px flex-1 bg-gradient-to-r from-transparent to-brand-500" />
-          <span className="font-semibold text-stone-700 italic" style={{ fontSize: 16.5 }}>
+          <span className="font-semibold text-stone-700" style={{ fontSize: 16.5 }}>
             {BRAND.slogan}
           </span>
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-brand-500" />

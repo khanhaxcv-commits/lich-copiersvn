@@ -182,27 +182,52 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
 
       {cover === 'front' ? (
         <>
-          {/* +16: khối cam lệch ra trái 16px nên mép ngoài của khối cam thẳng lề trang */}
-          <At x={PAGE_PAD + 16} y={314}>
-            {/* ảnh ngang 16:9 → khung chữ nhật đúng tỉ lệ để thấy trọn ảnh */}
-            <div className="relative" style={{ width: 478, height: 273 }}>
-              {/* khối cam lệch góc phía sau ảnh */}
-              <div
-                className="absolute rounded-2xl"
-                style={{ left: -16, top: -16, width: 250, height: 190, background: 'linear-gradient(135deg,#fdba74,#f97316)' }}
-              />
-              <div className="relative">
-                <Photo src={t.front.photo} w={478} h={273} radius={12} />
-              </div>
-              {/* ô thông tin chữ nhật đè góc dưới trái ảnh */}
-              <div
-                className="absolute flex items-center gap-3 rounded-xl bg-white"
-                style={{ left: 16, bottom: -38, padding: '12px 24px 12px 16px', boxShadow: '0 10px 26px rgba(120,60,10,0.2)' }}
-              >
-                <AwardIcon className="shrink-0 text-[40px] text-brand-500" />
-                <div className="leading-tight whitespace-nowrap">
-                  <div className="text-[26px] leading-none font-extrabold" style={{ color: '#ea580c' }}>10+</div>
-                  <div className="mt-1 text-[15px] font-medium text-stone-600">Năm kinh nghiệm</div>
+          {/* Cột trái gồm 3 khối xếp dọc, cả cột căn giữa theo chiều dọc giữa header và footer:
+              1. Chữ "Chúc Mừng Năm Mới"  2. Chữ "2027"  3. Ảnh đội ngũ + ô "10+ Năm kinh nghiệm"
+              +16: khối cam lệch ra trái 16px nên mép ngoài của khối cam thẳng lề trang */}
+          <At
+            x={PAGE_PAD + 16}
+            y={BODY_TOP}
+            style={{ width: 478, height: BODY_BOTTOM - BODY_TOP, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
+          >
+            {/* Khối 1: Chúc Mừng Năm Mới (ảnh 2062 × 474) */}
+            <img
+              src={asset(`/gallery/${encodeURIComponent('Chúc Mừng Năm Mới Đỏ Rực.png')}`)}
+              alt="Chúc Mừng Năm Mới"
+              draggable={false}
+              className="block select-none"
+              style={{ width: 360, height: 'auto' }}
+            />
+            {/* Khối 2: 2027 (ảnh 1878 × 676) */}
+            <img
+              src={asset('/gallery/year.png')}
+              alt="2027"
+              draggable={false}
+              className="block select-none"
+              style={{ width: 300, height: 'auto', marginTop: 10 }}
+            />
+            {/* Khối 3: ảnh đội ngũ. marginTop chừa chỗ cho khối cam lệch lên 16px; paddingBottom cho ô "10+" thò xuống 38px */}
+            <div style={{ marginTop: 30, paddingBottom: 38 }}>
+              {/* ảnh ngang 16:9 → khung chữ nhật đúng tỉ lệ để thấy trọn ảnh */}
+              <div className="relative" style={{ width: 478, height: 273 }}>
+                {/* khối cam lệch góc phía sau ảnh */}
+                <div
+                  className="absolute rounded-2xl"
+                  style={{ left: -16, top: -16, width: 250, height: 190, background: 'linear-gradient(135deg,#fdba74,#f97316)' }}
+                />
+                <div className="relative">
+                  <Photo src={t.front.photo} w={478} h={273} radius={12} />
+                </div>
+                {/* ô thông tin chữ nhật đè góc dưới trái ảnh */}
+                <div
+                  className="absolute flex items-center gap-3 rounded-xl bg-white"
+                  style={{ left: 16, bottom: -38, padding: '12px 24px 12px 16px', boxShadow: '0 10px 26px rgba(120,60,10,0.2)' }}
+                >
+                  <AwardIcon className="shrink-0 text-[40px] text-brand-500" />
+                  <div className="leading-tight whitespace-nowrap">
+                    <div className="text-[26px] leading-none font-extrabold" style={{ color: '#ea580c' }}>10+</div>
+                    <div className="mt-1 text-[15px] font-medium text-stone-600">Năm kinh nghiệm</div>
+                  </div>
                 </div>
               </div>
             </div>
