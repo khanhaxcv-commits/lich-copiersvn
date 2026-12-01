@@ -49,12 +49,12 @@ const ServiceIcons = {
   advise: 'headset',
 }
 
-const SERVICES: [keyof typeof ServiceIcons, string, string][] = [
-  ['sell', 'Bán', 'thiết bị'],
-  ['rent', 'Cho', 'thuê'],
-  ['repair', 'Sửa', 'chữa'],
-  ['maintain', 'Bảo', 'trì'],
-  ['advise', 'Tư', 'vấn'],
+const SERVICES: [keyof typeof ServiceIcons, string][] = [
+  ['sell', 'Mua bán'],
+  ['rent', 'Cho thuê'],
+  ['repair', 'Sửa chữa'],
+  ['maintain', 'Bảo trì'],
+  ['advise', 'Tư vấn'],
 ]
 
 /* ---------- Khối dùng chung ---------- */
@@ -80,7 +80,7 @@ function Paragraph({ children, fontSize }: { children: ReactNode; fontSize: numb
 function ServiceCards({ size }: { size: number }) {
   return (
     <div className="grid grid-cols-5" style={{ gap: size * 0.14 }}>
-      {SERVICES.map(([icon, a, b]) => (
+      {SERVICES.map(([icon, label]) => (
         <div
           key={icon}
           className="flex flex-col items-center rounded-xl border border-brand-400/30 bg-white text-center"
@@ -89,10 +89,8 @@ function ServiceCards({ size }: { size: number }) {
           <span className="flex items-center justify-center text-brand-500" style={{ height: size * 0.36, fontSize: size * 0.34 }}>
             <Fa name={ServiceIcons[icon]} />
           </span>
-          <span className="font-bold text-[#b8430f]" style={{ fontSize: size * 0.17, lineHeight: 1.2, marginTop: size * 0.07 }}>
-            {a}
-            <br />
-            {b}
+          <span className="font-bold whitespace-nowrap text-[#b8430f]" style={{ fontSize: size * 0.17, lineHeight: 1.2, marginTop: size * 0.07 }}>
+            {label}
           </span>
         </div>
       ))}
@@ -145,7 +143,7 @@ function QuoteServicesCard({ size }: { size: number }) {
         <span className="leading-none" style={{ fontSize: '1.6em' }}>”</span>
       </div>
       <div className="grid grid-cols-5">
-        {SERVICES.map(([icon, a, b], i) => (
+        {SERVICES.map(([icon, label], i) => (
           <div
             key={icon}
             className={`flex flex-col items-center text-center ${i < SERVICES.length - 1 ? 'border-r border-brand-400/25' : ''}`}
@@ -154,10 +152,8 @@ function QuoteServicesCard({ size }: { size: number }) {
             <span className="flex items-center justify-center text-brand-500" style={{ height: size * 0.36, fontSize: size * 0.34 }}>
               <Fa name={ServiceIcons[icon]} />
             </span>
-            <span className="font-bold text-[#b8430f]" style={{ fontSize: size * 0.17, lineHeight: 1.2, marginTop: size * 0.07 }}>
-              {a}
-              <br />
-              {b}
+            <span className="font-bold whitespace-nowrap text-[#b8430f]" style={{ fontSize: size * 0.17, lineHeight: 1.2, marginTop: size * 0.07 }}>
+              {label}
             </span>
           </div>
         ))}
