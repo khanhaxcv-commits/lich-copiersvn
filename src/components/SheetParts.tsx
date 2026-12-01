@@ -50,51 +50,62 @@ export function DesktopBackground() {
   )
 }
 
-/* ---------- Dải ruy băng tên công ty (ảnh public/brand/ribbon.png, 2098 × 360) ---------- */
-/** Bề ngang ruy băng (px, khung thiết kế): vừa khoảng trống giữa logo và chữ 2027 */
-const RIB_W = 636
-const RIB_SCALE = RIB_W / 2098
-const RIB_H = 360 * RIB_SCALE
-/** Dải kem trong ảnh: từ y = 12 đến y = 255 (px ảnh gốc) */
-const BAND_TOP = 12 * RIB_SCALE
-const BAND_H = (255 - 12) * RIB_SCALE
-/** Dời ảnh xuống để dải kem nằm giữa header (cao 100px), thẳng hàng với logo và chữ 2027 */
-const RIB_OFFSET = 50 - (BAND_TOP + BAND_H / 2)
+/* ---------- Tên công ty + slogan ở giữa header ---------- */
+/** Khoảng cách từ mỗi vạch đứng tới khối tên công ty (hai bên bằng nhau nên khối luôn cân giữa) */
+const HEADER_DIVIDER_GAP = 30
 
-/** Tên công ty + slogan đặt trên ảnh dải ruy băng */
+/** Vạch đứng ngăn 3 cụm header: cam đậm ở giữa, mờ dần ở hai đầu */
+function HeaderDivider() {
+  return (
+    <span
+      aria-hidden
+      className="block shrink-0 rounded-full"
+      style={{
+        width: 2,
+        height: 74,
+        background: 'linear-gradient(180deg, rgba(234,88,12,0) 0%, rgba(234,88,12,0.85) 22%, #ea580c 50%, rgba(234,88,12,0.85) 78%, rgba(234,88,12,0) 100%)',
+      }}
+    />
+  )
+}
+
+/** Tên công ty (chữ cam chuyển sắc) + slogan có nét ngang hai bên. Chữ đứng thẳng, không nghiêng. */
 function CompanyCentered() {
   return (
-    <div className="relative" style={{ width: RIB_W, height: 100 }}>
-      <img
-        src={asset('/brand/ribbon.png')}
-        alt=""
-        draggable={false}
-        className="pointer-events-none absolute left-0 select-none"
-        style={{ top: RIB_OFFSET, width: RIB_W, height: RIB_H, maxWidth: 'none' }}
-      />
+    <div className="flex flex-col items-stretch whitespace-nowrap">
       <div
-        className="absolute inset-x-0 flex flex-col items-center justify-center whitespace-nowrap"
-        style={{ top: RIB_OFFSET + BAND_TOP, height: BAND_H, paddingBottom: 3 }}
+        className="font-extrabold uppercase"
+        style={{
+          fontSize: 24,
+          letterSpacing: '0.012em',
+          /* line-height rộng để dấu tiếng Việt (Ổ, Ầ, Ệ) không bị cắt khi tô chữ bằng background-clip */
+          lineHeight: 1.35,
+          margin: '-0.12em 0 -0.08em',
+          backgroundImage: 'linear-gradient(180deg, #f9822a 0%, #ec5f12 48%, #c9420a 100%)',
+          WebkitBackgroundClip: 'text',
+          backgroundClip: 'text',
+          WebkitTextFillColor: 'transparent',
+          color: '#e0520a', // dự phòng khi trình duyệt không tô được gradient
+          /* drop-shadow thay cho text-shadow (text-shadow sẽ đè lên chữ gradient): viền sáng mảnh + bóng ấm rất nhẹ */
+          filter: 'drop-shadow(0 1px 0 rgba(255,255,255,0.95)) drop-shadow(0 1.5px 2px rgba(154,52,18,0.2))',
+          WebkitFontSmoothing: 'antialiased',
+          textRendering: 'geometricPrecision',
+        }}
       >
-        <div
-          className="leading-none font-extrabold tracking-[0.01em] uppercase"
-          style={{ fontSize: 24, color: '#e0520a', textShadow: '0 1px 0 rgba(255,255,255,0.9), 0 2px 3px rgba(154,52,18,0.18)' }}
-        >
-          {BRAND.companyName}
-        </div>
-        <div className="mt-[9px] flex items-center gap-3 leading-none" style={{ width: 385 }}>
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-brand-500" />
-          <span className="font-semibold text-stone-700" style={{ fontSize: 16.5 }}>
-            {BRAND.slogan}
-          </span>
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-brand-500" />
-        </div>
+        {BRAND.companyName}
+      </div>
+      <div className="mt-[7px] flex items-center gap-[14px] leading-none">
+        <span className="h-[1.5px] flex-1 rounded-full" style={{ background: 'linear-gradient(90deg, rgba(234,88,12,0) 0%, rgba(234,88,12,0.75) 100%)' }} />
+        <span className="font-semibold" style={{ fontSize: 15.5, letterSpacing: '0.02em', color: '#9a3b12' }}>
+          {BRAND.slogan}
+        </span>
+        <span className="h-[1.5px] flex-1 rounded-full" style={{ background: 'linear-gradient(270deg, rgba(234,88,12,0) 0%, rgba(234,88,12,0.75) 100%)' }} />
       </div>
     </div>
   )
 }
 
-/** Header 3 cụm cùng chiều cao: logo | tên công ty + slogan | năm 2027 */
+/** Header 3 cụm cùng chiều cao, ngăn bằng 2 vạch đứng: logo | tên công ty + slogan | năm 2027 + cành mai */
 export function DesktopHeader({ pad = PAGE_PAD }: { pad?: number } = {}) {
   return (
     /* 3 cột: logo | tên công ty | năm 2027. Hai cột ngoài cùng rộng 1fr nên tên công ty luôn nằm đúng giữa trang */
@@ -113,7 +124,12 @@ export function DesktopHeader({ pad = PAGE_PAD }: { pad?: number } = {}) {
       <div className="flex justify-start">
         <Logo height={92} />
       </div>
-      <CompanyCentered />
+      {/* Cụm giữa: vạch | tên công ty + slogan | vạch */}
+      <div className="flex items-center" style={{ gap: HEADER_DIVIDER_GAP }}>
+        <HeaderDivider />
+        <CompanyCentered />
+        <HeaderDivider />
+      </div>
       <div className="relative flex justify-end">
         {/* Cành mai + đèn lồng: bám góc phải trên của trang, nằm sau chữ 2027 */}
         <img
@@ -128,7 +144,7 @@ export function DesktopHeader({ pad = PAGE_PAD }: { pad?: number } = {}) {
           alt="2027"
           draggable={false}
           className="relative"
-          style={{ height: 90, width: 'auto', zIndex: 2 }}
+          style={{ height: 88, width: 'auto', zIndex: 2 }}
         />
       </div>
     </At>
