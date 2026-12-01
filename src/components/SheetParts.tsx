@@ -50,18 +50,45 @@ export function DesktopBackground() {
   )
 }
 
-/** Tên công ty + slogan trong khung viền vuông, canh giữa */
+/* ---------- Dải ruy băng tên công ty (ảnh public/brand/ribbon.png, 2098 × 360) ---------- */
+/** Bề ngang ruy băng (px, khung thiết kế): vừa khoảng trống giữa logo và chữ 2027 */
+const RIB_W = 636
+const RIB_SCALE = RIB_W / 2098
+const RIB_H = 360 * RIB_SCALE
+/** Dải kem trong ảnh: từ y = 12 đến y = 255 (px ảnh gốc) */
+const BAND_TOP = 12 * RIB_SCALE
+const BAND_H = (255 - 12) * RIB_SCALE
+/** Dời ảnh xuống để dải kem nằm giữa header (cao 100px), thẳng hàng với logo và chữ 2027 */
+const RIB_OFFSET = 50 - (BAND_TOP + BAND_H / 2)
+
+/** Tên công ty + slogan đặt trên ảnh dải ruy băng */
 function CompanyCentered() {
   return (
-    <div className="flex flex-col items-center whitespace-nowrap">
-      <div className="leading-none font-extrabold tracking-[0.01em] text-brand-600" style={{ fontSize: 25 }}>
-        {BRAND.companyName}
-      </div>
+    <div className="relative" style={{ width: RIB_W, height: 100 }}>
+      <img
+        src={asset('/brand/ribbon.png')}
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute left-0 select-none"
+        style={{ top: RIB_OFFSET, width: RIB_W, height: RIB_H, maxWidth: 'none' }}
+      />
       <div
-        className="mt-[11px] leading-none font-bold text-brand-500"
-        style={{ fontSize: 19 }}
+        className="absolute inset-x-0 flex flex-col items-center justify-center whitespace-nowrap"
+        style={{ top: RIB_OFFSET + BAND_TOP, height: BAND_H, paddingBottom: 3 }}
       >
-        {BRAND.slogan}
+        <div
+          className="leading-none font-extrabold tracking-[0.01em] uppercase"
+          style={{ fontSize: 24, color: '#e0520a', textShadow: '0 1px 0 rgba(255,255,255,0.9), 0 2px 3px rgba(154,52,18,0.18)' }}
+        >
+          {BRAND.companyName}
+        </div>
+        <div className="mt-[9px] flex items-center gap-3 leading-none" style={{ width: 385 }}>
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-brand-500" />
+          <span className="font-semibold text-stone-700 italic" style={{ fontSize: 16.5 }}>
+            {BRAND.slogan}
+          </span>
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-brand-500" />
+        </div>
       </div>
     </div>
   )
