@@ -85,17 +85,18 @@ function HolidayName({ holiday, fontSize, className = '' }: { holiday: Holiday; 
 
 function Cell({ cell, col, size }: { cell: DayCell; col: number; size: Size }) {
   const border = col < 6 ? 'border-r' : ''
+  // Ngày của tháng liền kề: để trống (giống mặt có dòng kẻ ghi chú)
+  if (cell.outside) return <div className={`border-b border-stone-200 ${border}`} />
   const red = cell.isSunday || cell.isDayOff
-  const showAL = cell.day === 1 && !cell.outside
+  const showAL = cell.day === 1
   const lunarFirst = cell.lunar.day === 1
-  // Ngày của tháng liền kề: chỉ hiện số + ngày âm, làm mờ
-  const holiday = cell.outside ? undefined : cell.holidays[0]
+  const holiday = cell.holidays[0]
 
   return (
     <div
       className={`relative flex min-h-0 flex-col items-center justify-start overflow-hidden border-b border-stone-200 px-px pt-[7px] text-center ${border}`}
     >
-      <div className={`flex flex-col items-center gap-0.5 ${cell.outside ? 'opacity-30' : ''}`}>
+      <div className="flex flex-col items-center gap-0.5">
         <span
           className={`leading-none font-bold ${red ? 'text-sun-500' : 'text-stone-900'}`}
           style={{ fontSize: size.num }}
@@ -104,7 +105,7 @@ function Cell({ cell, col, size }: { cell: DayCell; col: number; size: Size }) {
         </span>
         <span
           className={`leading-tight ${
-            lunarFirst && !cell.outside ? 'font-semibold text-brand-600' : 'text-stone-500'
+            lunarFirst ? 'font-semibold text-brand-600' : 'text-stone-500'
           }`}
           style={{ fontSize: size.lunar }}
         >
