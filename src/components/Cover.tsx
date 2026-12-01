@@ -19,15 +19,15 @@ const COVER_TEXT = {
     titleLead: 'Về',
     titleMain: 'Copiers Việt Nam',
     ribbon: 'Có thương hiệu. Triệu niềm tin',
-    body: 'Từ năm 2015, CopiersVN đồng hành cùng doanh nghiệp trong việc lựa chọn, sử dụng và duy trì thiết bị văn phòng. Chúng tôi hướng đến sự ổn định trong vận hành, minh bạch trong giao dịch và trách nhiệm trong từng dịch vụ.',
+    body: 'Từ năm 2015, Copiers Việt Nam đồng hành cùng các doanh nghiệp trong việc lựa chọn, sử dụng và duy trì thiết bị văn phòng. Chúng tôi hướng đến sự ổn định trong vận hành, giá cả cạnh tranh, minh bạch trong giao dịch và trách nhiệm trong từng dịch vụ.',
     products: ['Máy photocopy', 'Máy in', 'Máy scan', 'Máy tính', 'Vật tư, linh kiện'],
   },
   back: {
     photo: asset('/covers/anh-tri-an.jpg'),
     title: 'Tri ân khách hàng',
-    ribbon: 'Chân thành cảm ơn Quý khách đã tin tưởng đồng hành cùng CopiersVN',
-    body: 'Từ năm 2015 đến nay, sự tin tưởng của Quý khách chính là động lực để CopiersVN không ngừng hoàn thiện dịch vụ bán, cho thuê, sửa chữa, bảo trì và tư vấn thiết bị văn phòng. Chúng tôi trân trọng từng cơ hội được đồng hành cùng doanh nghiệp trên hành trình vận hành hiệu quả, ổn định và tiết kiệm chi phí.',
-    quote: 'Sự hài lòng của Quý khách là giá trị bền vững của CopiersVN.',
+    ribbon: 'Chân thành cảm ơn Quý khách đã tin tưởng đồng hành cùng Copiers Việt Nam',
+    body: 'Từ năm 2015 đến nay, sự tin tưởng và ủng hộ của Quý khách hàng luôn là động lực để Copiers Việt Nam không ngừng nâng cao chất lượng dịch vụ mua bán, cho thuê, sửa chữa, bảo trì và tư vấn thiết bị văn phòng. Chúng tôi trân trọng từng cơ hội được đồng hành cùng các doanh nghiệp trên hành trình vận hành hiệu quả, ổn định và tiết kiệm chi phí.',
+    quote: 'Sự hài lòng của Quý khách là giá trị bền vững của Copiers Việt Nam.',
     thanks: 'Xin trân trọng cảm ơn!',
   },
 }
@@ -204,7 +204,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               alt="2027"
               draggable={false}
               className="block select-none"
-              style={{ width: 300, height: 'auto', marginTop: 10 }}
+              style={{ width: 357, height: 'auto', marginTop: 10 }}
             />
             {/* Khối 3: ảnh đội ngũ. marginTop chừa chỗ cho khối cam lệch lên 16px; paddingBottom cho ô "10+" thò xuống 38px */}
             <div style={{ marginTop: 30, paddingBottom: 38 }}>

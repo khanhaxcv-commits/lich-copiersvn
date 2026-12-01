@@ -27,7 +27,7 @@ const COLUMNS_A: Column[] = [
   },
   {
     tiles: [
-      { src: 'web/xe-giao-hang', alt: 'Xe giao hàng CopiersVN', ratio: 1448 / 1086 },
+      { src: 'web/xe-giao-hang', alt: 'Xe giao hàng Copiers Việt Nam', ratio: 1448 / 1086 },
       { src: 'web/dji-1021', alt: 'Kỹ thuật viên bảo trì máy', ratio: 1500 / 844 },
       { src: 'web/ky-thuat', alt: 'Kỹ thuật viên hướng dẫn khách hàng', ratio: 1500 / 844 },
     ],
@@ -35,7 +35,7 @@ const COLUMNS_A: Column[] = [
   {
     tiles: [
       { src: 'web/giao-may', alt: 'Giao máy tận nơi', ratio: 1086 / 1448 },
-      { src: 'web/xe-mo-cua', alt: 'Xe CopiersVN mở cửa sau', ratio: 1448 / 1086 },
+      { src: 'web/xe-mo-cua', alt: 'Xe Copiers Việt Nam mở cửa sau', ratio: 1448 / 1086 },
       { src: 'web/khach-hang', alt: 'Kỹ thuật viên thao tác trên màn hình máy', ratio: 1500 / 844 },
     ],
   },
@@ -46,7 +46,7 @@ const COLUMNS_B: Column[] = [
   {
     tiles: [
       { src: 'web/khach-hang', alt: 'Kỹ thuật viên thao tác trên màn hình máy', ratio: 1500 / 844 },
-      { src: 'web/xe-mo-cua', alt: 'Xe CopiersVN mở cửa sau', ratio: 1448 / 1086 },
+      { src: 'web/xe-mo-cua', alt: 'Xe Copiers Việt Nam mở cửa sau', ratio: 1448 / 1086 },
       { src: 'web/giao-may', alt: 'Giao máy tận nơi', ratio: 1086 / 1448 },
     ],
   },
@@ -54,7 +54,7 @@ const COLUMNS_B: Column[] = [
     tiles: [
       { src: 'web/ky-thuat', alt: 'Kỹ thuật viên hướng dẫn khách hàng', ratio: 1500 / 844 },
       { src: 'web/dji-1021', alt: 'Kỹ thuật viên bảo trì máy', ratio: 1500 / 844 },
-      { src: 'web/xe-giao-hang', alt: 'Xe giao hàng CopiersVN', ratio: 1448 / 1086 },
+      { src: 'web/xe-giao-hang', alt: 'Xe giao hàng Copiers Việt Nam', ratio: 1448 / 1086 },
     ],
   },
   {
@@ -116,7 +116,7 @@ const COLUMNS_TRI_AN_SAU: Column[] = [
   },
   {
     tiles: [
-      { src: 'tri-an-mat-sau/web/van-phong', alt: 'Văn phòng CopiersVN', ratio: 960 / 1280 },
+      { src: 'tri-an-mat-sau/web/van-phong', alt: 'Văn phòng Copiers Việt Nam', ratio: 960 / 1280 },
       { src: 'tri-an-mat-sau/web/kiem-tra-may', alt: 'Kiểm tra máy trước khi giao', ratio: 1080 / 1920 },
     ],
   },

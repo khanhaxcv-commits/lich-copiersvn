@@ -44,7 +44,7 @@ export function PrintSheet({ onDone }: { onDone: () => void }) {
     waitForImages(root).then(() => {
       if (cancelled) return
       // Tên file PDF mặc định lấy từ tiêu đề trang
-      document.title = 'Lich 2027 - CopiersVN'
+      document.title = 'Lich 2027 - Copiers Việt Nam'
       window.addEventListener('afterprint', finish)
       requestAnimationFrame(() => requestAnimationFrame(() => window.print()))
     })

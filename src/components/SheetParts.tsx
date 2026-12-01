@@ -148,7 +148,7 @@ export function DesktopFooter() {
     >
       {/* Mã QR: nền trắng + viền trắng để máy quét đọc được trên nền cam */}
       <div className="shrink-0 rounded-lg bg-white p-1" style={{ width: 68, height: 68 }}>
-        <img src={asset('/brand/qr-code-1.png')} alt="Mã QR CopiersVN" draggable={false} className="block size-full select-none" />
+        <img src={asset('/brand/qr-code-1.png')} alt="Mã QR Copiers Việt Nam" draggable={false} className="block size-full select-none" />
       </div>
       <FooterDivider />
       <ul className="flex flex-col gap-[7px]">

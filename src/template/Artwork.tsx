@@ -33,7 +33,7 @@ function ProductCard({ w, h, month }: { w: number; h: number; month: number }) {
         className="flex shrink-0 items-center justify-center border-t-[3px] border-brand-500 bg-white px-5 text-center"
         style={{ height: captionH }}
       >
-        <p className="leading-snug font-bold [text-wrap:balance]" style={{ color: '#111111', fontSize: 16 }}>
+        <p className="leading-snug font-bold [text-wrap:balance]" style={{ color: '#111111', fontSize: 20 }}>
           {product.name}
         </p>
       </div>

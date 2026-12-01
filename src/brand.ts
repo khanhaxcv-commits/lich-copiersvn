@@ -3,7 +3,7 @@ import { asset } from './lib/asset'
 /** Thông tin thương hiệu in trên tờ lịch. Sửa ở đây để đổi nội dung. */
 export const BRAND = {
   logo: asset('/brand/logo-v1.png'),
-  logoAlt: 'CopiersVN',
+  logoAlt: 'Copiers Việt Nam',
   companyName: 'CÔNG TY CỔ PHẦN COPIERS VIỆT NAM',
   slogan: 'Có thương hiệu. Triệu niềm tin',
   /** Ảnh sản phẩm bên phải tờ lịch: PNG nền trong suốt, máy đứng thẳng, cắt sát mép */
