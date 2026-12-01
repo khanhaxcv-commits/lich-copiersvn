@@ -8,7 +8,7 @@ import { CalendarSheet } from './CalendarSheet'
  * sau đó mở hộp thoại in của trình duyệt — chọn "Lưu dưới dạng PDF". Mỗi trang là một tờ khổ 21 × 16 cm
  * (khổ giấy do index.css, @media print quy định). PDF là vector: chữ sắc nét, chọn được.
  *
- * Thứ tự: bìa trước (trước, sau), giới thiệu (trước, sau), tháng 01 … 12, bìa sau → tổng PAGE_COUNT × 2 trang,
+ * Thứ tự: bìa trước (trang giới thiệu — trước, sau), tháng 01 … 12, bìa sau → tổng PAGE_COUNT × 2 trang,
  * xếp theo cặp mặt trước / mặt sau để in hai mặt. Muốn chỉ in mặt trước thì đặt PRINT_SIDES = ['front'].
  */
 const PRINT_SIDES: Side[] = ['front', 'back']

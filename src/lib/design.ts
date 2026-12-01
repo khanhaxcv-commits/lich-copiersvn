@@ -43,21 +43,20 @@ export const DESIGN: Record<'desktop' | 'mobile', { w: number; h: number; sides:
 /** Năm của cuốn lịch */
 export const CALENDAR_YEAR = 2027
 
-/** Cuốn lịch: trang 0 = bìa trước, 1 = giới thiệu, 2–13 = tháng 1–12, 14 = bìa sau */
-export const PAGE_COUNT = 15
+/** Cuốn lịch: trang 0 = bìa trước (trang giới thiệu "Về Copiers Việt Nam"), 1–12 = tháng 1–12, 13 = bìa sau */
+export const PAGE_COUNT = 14
 
-export type PageInfo = { kind: 'cover'; cover: 'front' | 'intro' | 'back' } | { kind: 'month'; month: number; year: number }
+export type PageInfo = { kind: 'cover'; cover: 'front' | 'back' } | { kind: 'month'; month: number; year: number }
 
 export function pageInfo(page: number): PageInfo {
   if (page <= 0) return { kind: 'cover', cover: 'front' }
-  if (page === 1) return { kind: 'cover', cover: 'intro' }
   if (page >= PAGE_COUNT - 1) return { kind: 'cover', cover: 'back' }
-  return { kind: 'month', month: page - 1, year: CALENDAR_YEAR }
+  return { kind: 'month', month: page, year: CALENDAR_YEAR }
 }
 
 /** Tên trang hiển thị ở thanh điều khiển */
 export function pageLabel(page: number): string {
   const info = pageInfo(page)
-  if (info.kind === 'cover') return info.cover === 'front' ? 'Bìa trước' : info.cover === 'intro' ? 'Giới thiệu' : 'Bìa sau'
+  if (info.kind === 'cover') return info.cover === 'front' ? 'Bìa trước' : 'Bìa sau'
   return `Tháng ${String(info.month).padStart(2, '0')}/${info.year}`
 }

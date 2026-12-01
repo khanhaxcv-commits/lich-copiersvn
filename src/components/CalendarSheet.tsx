@@ -3,12 +3,11 @@ import { DESIGN, pageInfo, type Side } from '../lib/design'
 import { Artwork } from '../template/Artwork'
 import { Cover } from './Cover'
 import { CoverBack } from './CoverBack'
-import { CoverImage } from './CoverImage'
 import { MonthCalendar, type Variant } from './MonthCalendar'
 
 /**
  * Một tờ lịch, dựng hoàn toàn bằng HTML/CSS:
- *  - Trang bìa: <Cover /> (mặt sau trang bìa là giấy trắng)
+ *  - Trang bìa: <Cover /> (bìa trước = trang giới thiệu; mặt sau là bộ ảnh đội ngũ / tri ân)
  *  - Trang tháng: phần trang trí (header, ảnh sản phẩm / ghi chú, footer — <Artwork />) + lưới lịch tháng.
  * Tờ lịch dựng ở kích thước khung thiết kế (lib/design.ts) rồi scale cho vừa khung chứa.
  */
@@ -18,7 +17,7 @@ export const CalendarSheet = memo(function CalendarSheet({
   side,
   scale,
 }: {
-  /** 0 = bìa trước, 1–12 = tháng, 13 = bìa sau */
+  /** 0 = bìa trước (giới thiệu), 1–12 = tháng, 13 = bìa sau */
   page: number
   variant: Variant
   side: Side
@@ -32,12 +31,9 @@ export const CalendarSheet = memo(function CalendarSheet({
   return (
     <div className="absolute top-0 left-0 origin-top-left select-none" style={{ transform: `scale(${scale})` }}>
       {info.kind === 'cover' ? (
-        info.cover === 'front' ? (
-          // Bìa trước: mặt trước là ảnh chào năm mới, mặt sau là bộ ảnh hoạt động (xếp kiểu B)
-          side === 'back' && variant === 'desktop' ? <CoverBack layout="b" /> : <CoverImage variant={variant} />
-        ) : side === 'back' ? (
-          info.cover === 'intro' && variant === 'desktop' ? (
-            // Mặt sau trang giới thiệu: ảnh đội ngũ (du lịch, liên hoan)
+        side === 'back' ? (
+          info.cover === 'front' && variant === 'desktop' ? (
+            // Mặt sau bìa trước: ảnh đội ngũ (du lịch, liên hoan)
             <CoverBack layout="team" />
           ) : info.cover === 'back' && variant === 'desktop' ? (
             // Mặt sau bìa sau: bộ ảnh tri ân (public/gallery/tri-an-mat-sau)
@@ -47,7 +43,8 @@ export const CalendarSheet = memo(function CalendarSheet({
             <div className="rounded-2xl bg-white" style={{ width: w, height: h }} />
           )
         ) : (
-          <Cover cover={info.cover === 'intro' ? 'front' : 'back'} variant={variant} />
+          // Mặt trước: bìa trước = trang giới thiệu "Về Copiers Việt Nam", bìa sau = trang tri ân
+          <Cover cover={info.cover} variant={variant} />
         )
       ) : (
         <div className="relative overflow-hidden rounded-2xl bg-white" style={{ width: w, height: h }}>
