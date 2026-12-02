@@ -116,7 +116,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: numbe
           className="pointer-events-none absolute select-none"
           style={
             showYear
-              ? { height: 'auto', width: 214, right: -49, top: 42, maxWidth: 'none', zIndex: 1 }
+              ? { height: 'auto', width: 237, right: -49, top: 19, maxWidth: 'none', zIndex: 1 }
               : { height: 'auto', width: 248, right: -49, top: -69, maxWidth: 'none', zIndex: 1 }
           }
         />

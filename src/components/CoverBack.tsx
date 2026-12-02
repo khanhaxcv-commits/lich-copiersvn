@@ -194,27 +194,28 @@ function PhotoTile({ src, alt, w, ratio, pos }: { src: string; alt: string; w: n
 const tileH = (w: number, ratio: number) => (w - 2 * BORDER) / ratio + 2 * BORDER
 
 /**
- * Bìa sau (Tri ân), mặt trước: ảnh đội ngũ to ở đầu + 4 ảnh dọc (public/gallery/tri-an-mat-truoc/web).
+ * Bìa sau (Tri ân), mặt trước: 4 ảnh (public/gallery/tri-an-mat-truoc/web).
+ * Cột trái: ảnh đội ngũ + ảnh showroom (cùng tỉ lệ 16:9, xếp chồng); cột phải: 2 ảnh dọc.
  *  ┌──────────────┬─────┐
  *  │  đội ngũ     │ c   │
- *  ├──────┬───────┤     │
- *  │  a   │  b    ├─────┤
- *  │      │       │ d   │
- *  └──────┴───────┴─────┘
+ *  ├──────────────┤     │
+ *  │  showroom    ├─────┤
+ *  │              │ d   │
+ *  └──────────────┴─────┘
  * Bề ngang 2 khối (W1 | W2) được tính để hai bên cao bằng nhau; mọi ảnh giữ đúng tỉ lệ gốc.
  */
 const TRI_AN_DIR = asset('/gallery/tri-an-mat-truoc/web')
 const TRI_AN = {
   team: { src: asset('/brand/doi-ngu-cong-ty-cp-copiers-viet-nam.jpg'), alt: 'Đội ngũ Công ty CP Copiers Việt Nam', ratio: 2048 / 1152 },
-  a: { src: `${TRI_AN_DIR}/gap-go-khach-hang.jpg`, alt: 'Gặp gỡ khách hàng', ratio: 960 / 1280 },
-  b: { src: `${TRI_AN_DIR}/huong-dan-khach-hang.jpg`, alt: 'Hướng dẫn khách hàng sử dụng máy', ratio: 960 / 1280 },
+  /** Ảnh gốc: tri-an-mat-truoc/DJI_20261201124235_0229_D.JPG (3840 × 2160), bản nén 1600 × 900 */
+  showroom: { src: `${TRI_AN_DIR}/showroom-giang-sinh.jpg`, alt: 'Showroom Copiers Việt Nam mùa Giáng sinh', ratio: 1600 / 900 },
   c: { src: `${TRI_AN_DIR}/trao-doi-ky-thuat.jpg`, alt: 'Trao đổi kỹ thuật tại xưởng', ratio: 960 / 1280 },
   d: { src: `${TRI_AN_DIR}/kiem-tra-may.jpg`, alt: 'Kiểm tra máy trước khi giao', ratio: 1080 / 1920 },
 }
 
 export function triAnLayout(width: number, gap = 10) {
-  const { team, a, c, d } = TRI_AN
-  const left = (w1: number) => tileH(w1, team.ratio) + gap + tileH((w1 - gap) / 2, a.ratio)
+  const { team, showroom, c, d } = TRI_AN
+  const left = (w1: number) => tileH(w1, team.ratio) + gap + tileH(w1, showroom.ratio)
   const right = (w1: number) => {
     const w2 = width - gap - w1
     return tileH(w2, c.ratio) + gap + tileH(w2, d.ratio)
@@ -228,17 +229,13 @@ export function triAnLayout(width: number, gap = 10) {
 }
 
 export function TriAnPhotos({ width, gap = 10 }: { width: number; gap?: number }) {
-  const { team, a, b, c, d } = TRI_AN
+  const { team, showroom, c, d } = TRI_AN
   const { w1, w2, H } = triAnLayout(width, gap)
-  const half = (w1 - gap) / 2
   return (
     <div className="flex" style={{ width, height: H, gap }}>
       <div className="flex shrink-0 flex-col" style={{ width: w1, gap }}>
         <PhotoTile {...team} w={w1} />
-        <div className="flex" style={{ gap }}>
-          <PhotoTile {...a} w={half} />
-          <PhotoTile {...b} w={half} />
-        </div>
+        <PhotoTile {...showroom} w={w1} />
       </div>
       <div className="flex shrink-0 flex-col" style={{ width: w2, gap }}>
         <PhotoTile {...c} w={w2} />

@@ -265,7 +265,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
                 <QuoteServicesCard size={100} />
                 <ProductPill fontSize={14} />
               </div>
-              {/* Cột phải: ảnh đội ngũ + 4 ảnh tri ân (giữ đúng tỉ lệ ảnh gốc) */}
+              {/* Cột phải: ảnh đội ngũ + 3 ảnh tri ân (giữ đúng tỉ lệ ảnh gốc) */}
               <div className="flex items-start">
                 <TriAnPhotos width={RIGHT_W} />
               </div>
