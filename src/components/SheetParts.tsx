@@ -136,7 +136,7 @@ export function DesktopFooter({ onImage = false }: { onImage?: boolean } = {}) {
   const [hoursDays, hoursTime] = BRAND.hours.split(': ')
   return (
     <div
-      className="absolute inset-x-0 bottom-0 flex h-[80px] items-center justify-center gap-[13px] px-4 text-[13.5px] leading-[1.4] font-medium whitespace-nowrap text-white"
+      className="absolute inset-x-0 bottom-0 flex h-[80px] items-center justify-center gap-[11px] px-4 text-[14.5px] leading-[1.4] font-semibold whitespace-nowrap text-white"
       style={onImage ? undefined : { background: 'linear-gradient(90deg,#f76707 0%,#f97316 50%,#e8590c 100%)' }}
     >
       {/* Mã QR: nền trắng + viền trắng để máy quét đọc được trên nền cam */}
@@ -154,20 +154,20 @@ export function DesktopFooter({ onImage = false }: { onImage?: boolean } = {}) {
       </ul>
       <FooterDivider />
       <div className="flex flex-col gap-[7px]">
-        <span className="flex items-center gap-[9px] font-semibold">
+        <span className="flex items-center gap-[9px] font-bold">
           <GlobeIcon className="text-[17px] shrink-0" />
           {BRAND.website}
         </span>
         <span className="flex items-center gap-[9px]">
           <TaxIcon className="text-[17px] shrink-0" />
           <span>
-            MST: <b className="font-semibold">{BRAND.taxCode}</b>
+            MST: <b className="font-bold">{BRAND.taxCode}</b>
           </span>
         </span>
       </div>
       <FooterDivider />
       <div className="flex flex-col gap-[7px]">
-        <span className="flex items-center gap-[9px] font-semibold">
+        <span className="flex items-center gap-[9px] font-bold">
           <PhoneIcon className="text-[17px] shrink-0" />
           {BRAND.phones}
         </span>
@@ -181,7 +181,7 @@ export function DesktopFooter({ onImage = false }: { onImage?: boolean } = {}) {
         <ClockIcon className="text-[24px] shrink-0" />
         <div className="flex flex-col gap-[7px]">
           <span>{hoursDays}</span>
-          <span className="font-semibold">{hoursTime}</span>
+          <span className="font-bold">{hoursTime}</span>
         </div>
       </div>
     </div>
