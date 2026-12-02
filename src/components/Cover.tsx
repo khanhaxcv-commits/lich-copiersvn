@@ -200,9 +200,9 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               className="block select-none"
               style={{ width: 360, height: 'auto' }}
             />
-            {/* Khối 2: 2027 (ảnh 1878 × 676) */}
+            {/* Khối 2: 2027 (ảnh public/brand/year2.png, 1875 × 589) */}
             <img
-              src={asset('/gallery/year.png')}
+              src={asset('/brand/year2.png')}
               alt="2027"
               draggable={false}
               className="block select-none"

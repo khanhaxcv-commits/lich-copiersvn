@@ -7,6 +7,7 @@ import { DESIGN, PAGE_PAD } from '../lib/design'
 import { BRAND } from '../brand'
 import { ClockIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, TaxIcon } from './icons'
 import { asset } from '../lib/asset'
+import { BG_THEMES, useBgTheme } from '../lib/background'
 
 export const NAVY = '#1c2d6b'
 
@@ -40,14 +41,10 @@ export function At({ x, y, children, style }: { x: number; y: number; children: 
   )
 }
 
-/** Nền ấm nhẹ, hơi hồng cam ở góc phải trên */
+/** Nền tổng thể của tờ lịch: màu do khách chọn ở ô "Màu nền" (xem lib/background.ts) */
 export function DesktopBackground() {
-  return (
-    <div
-      className="absolute inset-0"
-      style={{ background: 'radial-gradient(ellipse 60% 55% at 92% 8%,#ffe8cc 0%,rgba(255,232,204,0) 70%), radial-gradient(ellipse at 25% 45%,#fff 0%,#fffaf5 70%,#fff3e8 100%)' }}
-    />
-  )
+  const theme = useBgTheme()
+  return <div className="absolute inset-0" style={{ background: BG_THEMES[theme].css }} />
 }
 
 /* ---------- Tên công ty + slogan ở giữa header ---------- */
@@ -124,12 +121,13 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: numbe
           }
         />
         {showYear && (
+          /* Ảnh public/brand/year2.png (1875 × 589): cao 80px → rộng ≈ 255px, chừa khoảng trống với tên công ty */
           <img
-            src={asset('/covers/year.png')}
+            src={asset('/brand/year2.png')}
             alt="2027"
             draggable={false}
             className="relative"
-            style={{ height: 88, width: 'auto', zIndex: 2 }}
+            style={{ height: 80, width: 'auto', zIndex: 2 }}
           />
         )}
       </div>
