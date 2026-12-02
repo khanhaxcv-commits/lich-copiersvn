@@ -4,8 +4,15 @@
  * Muốn đổi màu mặc định cho mọi người xem: sửa DEFAULT_BG bên dưới.
  */
 import { useSyncExternalStore } from 'react'
+import { asset } from './asset'
 
 export const BG_THEMES = {
+  /** Ảnh nền kem + sóng cam ở đáy. Gốc: public/brand/background-print-enhanced.png (3,9 MB);
+   *  web dùng bản nén public/brand/web/background.jpg (2320 × 1744, ~300 KB). Sóng cam bám đáy trang, sát footer. */
+  anh: {
+    label: 'Ảnh nền',
+    css: `#fdf0e2 url("${asset('/brand/web/background.jpg')}") center bottom / cover no-repeat`,
+  },
   /** Cam đào: hợp với màu cam thương hiệu, chữ cam và khung trắng vẫn nổi rõ */
   dao: {
     label: 'Cam đào',
@@ -31,9 +38,10 @@ export const BG_THEMES = {
 export type BgTheme = keyof typeof BG_THEMES
 
 /** Màu nền mặc định khi khách chưa chọn */
-export const DEFAULT_BG: BgTheme = 'dao'
+export const DEFAULT_BG: BgTheme = 'anh'
 
-const STORAGE_KEY = 'lich-copiersvn-bg'
+/** Đổi tên khoá (v2) để ai đã chọn màu ở bản trước cũng thấy ảnh nền mới */
+const STORAGE_KEY = 'lich-copiersvn-bg-v2'
 
 function load(): BgTheme {
   try {
