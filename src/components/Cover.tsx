@@ -12,23 +12,22 @@ import { At, DesktopBackground, DesktopFooter, DesktopHeader, NAVY } from './She
 import { asset } from '../lib/asset'
 import { TriAnPhotos } from './CoverBack'
 
+/** Cỡ chữ tiêu đề "Về Copiers Việt Nam" / "Tri ân khách hàng": không lớn hơn tên công ty ở header (30px chữ in hoa) */
+const HEADING_SIZE = 28
+
 /**
- * Chữ cam chuyển sắc cho tiêu đề lớn ("Về Copiers Việt Nam", "Tri ân khách hàng"): cam sáng ở trên → cam đỏ đậm ở dưới,
- * thêm viền sáng mảnh + bóng ấm nhẹ để chữ nổi lên nền. Dùng cho thẻ <span> (inline).
+ * Chữ tiêu đề chuyển màu từ trái qua phải (cam đậm → cam sáng), không viền, không bóng. Dùng cho thẻ <span> (inline).
  * Chữ tô bằng background-clip nên phần nằm ngoài khung bị cắt: nới khung (padding) lên trên 0.32em cho dấu chồng
  * (Ề, Ệ, â, à) và bù bằng margin âm ngang; padding dọc của span inline không làm xê dịch dòng chữ.
  */
 const HEADING_GRADIENT: CSSProperties = {
   padding: '0.32em 0.06em 0.14em',
   margin: '0 -0.06em',
-  backgroundImage: 'linear-gradient(180deg,#ffa040 0%,#ff8a1f 30%,#f97316 48%,#e2500b 70%,#b8360a 92%)',
+  backgroundImage: 'linear-gradient(90deg,#d9480f 0%,#f26b0f 50%,#fd8a25 100%)',
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
   color: '#ea580c', // dự phòng khi trình duyệt không tô được gradient
-  /* drop-shadow thay cho text-shadow (text-shadow sẽ đè lên chữ gradient) */
-  filter: 'drop-shadow(0 1.5px 0 rgba(255,255,255,0.9)) drop-shadow(0 3px 5px rgba(160,50,10,0.28))',
-  WebkitBoxDecorationBreak: 'clone',
 }
 
 /** Nội dung chữ trên 2 trang bìa */
@@ -207,7 +206,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
       {cover === 'front' ? (
         <>
           {/* Cột trái gồm 3 khối xếp dọc, cả cột căn giữa theo chiều dọc giữa header và footer:
-              1. Chữ "Chúc Mừng Năm Mới"  2. Chữ "2027"  3. Ảnh đội ngũ + ô "10+ Năm kinh nghiệm"
+              1. Chữ "Chúc Mừng Năm Mới"  2. Chữ "2027" (2 ảnh chữ căn giữa theo bề ngang cột)  3. Ảnh đội ngũ + ô "10+ Năm kinh nghiệm"
               (đã bỏ khối cam lệch góc sau ảnh; vị trí các khối giữ nguyên như trước) */}
           <At
             x={PAGE_PAD + 16}
@@ -219,7 +218,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               src={asset(`/gallery/${encodeURIComponent('Chúc Mừng Năm Mới Đỏ Rực.png')}`)}
               alt="Chúc Mừng Năm Mới"
               draggable={false}
-              className="block select-none"
+              className="mx-auto block select-none"
               style={{ width: 360, height: 'auto' }}
             />
             {/* Khối 2: 2027 (ảnh public/brand/year2.png, 1875 × 589) */}
@@ -227,7 +226,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               src={asset('/brand/year2.png')}
               alt="2027"
               draggable={false}
-              className="block select-none"
+              className="mx-auto block select-none"
               style={{ width: 357, height: 'auto', marginTop: 10 }}
             />
             {/* Khối 3: ảnh đội ngũ. paddingBottom cho ô "10+" thò xuống 38px */}
@@ -255,19 +254,23 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               4 khối (tiêu đề · đoạn văn · 5 ô dịch vụ · dải sản phẩm) dàn đều: khoảng cách giữa các khối bằng nhau */}
           <At x={538} y={RIGHT_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538, height: RIGHT_BOTTOM - RIGHT_TOP }}>
             <div className="flex h-full flex-col justify-between">
-              <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: 44, paddingBottom: 12 }}>
-                {/* Gạch cam chỉ nằm dưới "Về Copiers": bắt đầu thẳng mép chữ "Về", đậm ở đầu, nhạt dần về cuối; ngay dưới chân chữ p */}
-                <span className="relative inline-block">
-                  <span style={HEADING_GRADIENT}>
+              <h1 className="relative leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: HEADING_SIZE, paddingBottom: 10 }}>
+                {/* Cả tiêu đề tô chung 1 dải màu trái → phải */}
+                <span style={HEADING_GRADIENT}>
+                  {t.front.titleLead} {t.front.titleMain.split(' ')[0]}{' '}
+                  {t.front.titleMain.split(' ').slice(1).join(' ')}
+                </span>
+                {/* Gạch cam mảnh chỉ dưới "Về Copiers". Nằm ở lớp riêng (chữ trong suốt, trùng vị trí chữ thật) vì phần tô màu
+                    chữ bằng background-clip sẽ che mất thanh gạch nếu đặt bên trong. Gạch đậm ở đầu, nhạt dần về cuối */}
+                <span aria-hidden className="pointer-events-none absolute top-0 left-0 whitespace-nowrap text-transparent select-none">
+                  <span className="relative">
                     {t.front.titleLead} {t.front.titleMain.split(' ')[0]}
+                    <span
+                      className="absolute left-0 rounded-full"
+                      style={{ bottom: -4, width: '100%', height: 3, background: 'linear-gradient(90deg,#ea580c 0%,#f97316 65%,rgba(249,115,22,0.25) 100%)' }}
+                    />
                   </span>
-                  <span
-                    aria-hidden
-                    className="absolute left-0 rounded-full"
-                    style={{ bottom: -9, width: '100%', height: 3, background: 'linear-gradient(90deg,#ea580c 0%,#f97316 65%,rgba(249,115,22,0.25) 100%)' }}
-                  />
-                </span>{' '}
-                <span style={HEADING_GRADIENT}>{t.front.titleMain.split(' ').slice(1).join(' ')}</span>
+                </span>
               </h1>
               <Paragraph fontSize={15.5} bar={false}>{t.front.body}</Paragraph>
               <ServiceCards size={100} />
@@ -286,7 +289,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
           >
             <div className="grid items-stretch" style={{ gridTemplateColumns: `${LEFT_W}px ${RIGHT_W}px`, columnGap: COL_GAP }}>
               <div className="flex flex-col justify-between gap-5">
-                <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: 44 }}>
+                <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: HEADING_SIZE }}>
                   <span style={HEADING_GRADIENT}>{t.back.title}</span>
                 </h1>
                 <Paragraph fontSize={15.5}>{t.back.body}</Paragraph>
