@@ -135,8 +135,9 @@ function QuoteServicesCard({ size }: { size: number }) {
       style={{ boxShadow: '0 6px 16px rgba(234,88,12,0.14)' }}
     >
       <div
-        className="flex items-center justify-center gap-[0.5em] text-white"
-        style={{ fontSize: 15, padding: '0.7em 1.1em', fontWeight: 600, background: 'linear-gradient(90deg,#f76707,#f97316 55%,#ea580c)' }}
+        className="flex items-center justify-center gap-[0.4em] whitespace-nowrap text-white"
+        /* Khung rộng 525px: chữ 14px + lề 0.8em để câu trích luôn nằm gọn trên 1 dòng */
+        style={{ fontSize: 14, padding: '0.75em 0.8em', fontWeight: 600, background: 'linear-gradient(90deg,#f76707,#f97316 55%,#ea580c)' }}
       >
         <span className="leading-none" style={{ fontSize: '1.6em' }}>“</span>
         {COVER_TEXT.back.quote}

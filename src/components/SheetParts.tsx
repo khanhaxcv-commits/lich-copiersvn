@@ -51,24 +51,6 @@ export function DesktopBackground() {
 }
 
 /* ---------- Tên công ty + slogan ở giữa header ---------- */
-/** Khoảng cách từ mỗi vạch đứng tới khối tên công ty (hai bên bằng nhau nên khối luôn cân giữa) */
-const HEADER_DIVIDER_GAP = 30
-
-/** Vạch đứng ngăn 3 cụm header: cam đậm ở giữa, mờ dần ở hai đầu */
-function HeaderDivider() {
-  return (
-    <span
-      aria-hidden
-      className="block shrink-0 rounded-full"
-      style={{
-        width: 2,
-        height: 74,
-        background: 'linear-gradient(180deg, rgba(234,88,12,0) 0%, rgba(234,88,12,0.85) 22%, #ea580c 50%, rgba(234,88,12,0.85) 78%, rgba(234,88,12,0) 100%)',
-      }}
-    />
-  )
-}
-
 /** Tên công ty (chữ cam chuyển sắc) + slogan có nét ngang hai bên. Chữ đứng thẳng, không nghiêng. */
 function CompanyCentered() {
   return (
@@ -107,7 +89,7 @@ function CompanyCentered() {
   )
 }
 
-/** Header 3 cụm cùng chiều cao, ngăn bằng 2 vạch đứng: logo | tên công ty + slogan | năm 2027 + cành mai.
+/** Header 3 cụm cùng chiều cao: logo | tên công ty + slogan | năm 2027 + cành mai.
  *  showYear = false: bỏ chữ 2027, chỉ giữ cành mai (phóng to) — dùng riêng cho mặt trước bìa trước. */
 export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: number; showYear?: boolean } = {}) {
   return (
@@ -127,12 +109,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: numbe
       <div className="flex justify-start">
         <Logo height={92} />
       </div>
-      {/* Cụm giữa: vạch | tên công ty + slogan | vạch */}
-      <div className="flex items-center" style={{ gap: HEADER_DIVIDER_GAP }}>
-        <HeaderDivider />
-        <CompanyCentered />
-        <HeaderDivider />
-      </div>
+      <CompanyCentered />
       <div className="relative flex justify-end">
         {/* Cành mai + đèn lồng: bám góc phải trên của trang, nằm sau chữ 2027 */}
         <img
