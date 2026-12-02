@@ -57,12 +57,13 @@ const BODY_BOTTOM = 769
 /** Bìa sau: mép trên khối nội dung (tiêu đề "Tri ân khách hàng"), cách chân logo ~60px.
  *  Đáy khối (câu "Xin chân thành cảm ơn!") phải ở trên ~y 670, nơi sóng cam của ảnh nền bắt đầu (phía phải câu) */
 const BACK_TOP = 212
-/** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm) */
-const RIGHT_TOP = 240
+/** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm).
+ *  RIGHT_TOP 262: mép trên con dê (cao hơn tiêu đề ~74px) thẳng hàng mép trên chữ "Chúc Mừng Năm Mới" ở cột trái */
+const RIGHT_TOP = 262
 /** Bìa trước: mép trái cột trái (Chúc Mừng Năm Mới · 2027 · ảnh cửa hàng, rộng 478) và cột phải (Về Copiers Việt Nam) */
 const FRONT_LEFT_X = PAGE_PAD + 16
 const FRONT_RIGHT_X = PAGE_PAD + 518
-const RIGHT_BOTTOM = 630
+const RIGHT_BOTTOM = 652
 /** Bìa sau: cột chữ | cột ảnh, chia đôi 50/50; cột chữ giãn khoảng cách để cao bằng cột ảnh */
 const COL_GAP = 20
 /** Bìa sau: cột ảnh bên phải rộng 487px (hẹp hơn cột chữ 80px) để bộ ảnh thấp lại,
