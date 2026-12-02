@@ -153,6 +153,23 @@ function layoutGrid(columns: Column[], width: number, gap = GAP) {
   return { H, widths }
 }
 
+/**
+ * Cho lưới rộng đúng `width` mà không cao quá `maxH`: nếu cao quá thì làm mọi ô dẹt đi cùng một hệ số k
+ * (tỉ lệ ô = tỉ lệ ảnh × k). Ảnh vẫn object-cover nên chỉ bị xén bớt trên/dưới (mỗi bên ≈ (1 − 1/k)/2), không méo.
+ */
+function fitColumns(columns: Column[], width: number, maxH: number, gap = GAP): Column[] {
+  const scaled = (k: number) => columns.map((c) => ({ tiles: c.tiles.map((t) => ({ ...t, ratio: t.ratio * k })) }))
+  if (layoutGrid(columns, width, gap).H <= maxH) return columns
+  let lo = 1
+  let hi = 3
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2
+    if (layoutGrid(scaled(mid), width, gap).H > maxH) lo = mid
+    else hi = mid
+  }
+  return scaled(hi)
+}
+
 /** Lưới ảnh giữ đúng tỉ lệ gốc, rộng đúng `width`; chiều cao tự tính (xem layoutGrid) */
 export function PhotoGrid({ columns, width, gap = GAP }: { columns: Column[]; width: number; gap?: number }) {
   const { H, widths } = layoutGrid(columns, width, gap)
@@ -254,14 +271,12 @@ export function photoGridHeight(columns: Column[], width: number, gap = GAP) {
 export function CoverBack({ layout = 'a' }: { layout?: 'a' | 'b' | 'team' | 'tri-an' }) {
   const COLUMNS = { a: COLUMNS_A, b: COLUMNS_B, team: COLUMNS_TEAM, 'tri-an': COLUMNS_TRI_AN_SAU }[layout]
   const { w, h } = DESIGN.desktop
-  // Lưới rộng hết lề trang; nếu cao quá vùng thân trang thì thu nhỏ bề ngang (căn giữa) cho vừa
+  // Lưới rộng hết lề trang (thẳng mép header/footer); nếu cao quá vùng thân trang thì các ô dẹt đi một chút (fitColumns)
   const avail = AREA_BOTTOM - AREA_TOP
-  let gridW = w - PAGE_PAD * 2
-  for (let i = 0; i < 3 && photoGridHeight(COLUMNS, gridW) > avail; i++) {
-    gridW = Math.floor((gridW * avail) / photoGridHeight(COLUMNS, gridW))
-  }
-  const H = photoGridHeight(COLUMNS, gridW)
-  const left = (w - gridW) / 2
+  const gridW = w - PAGE_PAD * 2
+  const columns = fitColumns(COLUMNS, gridW, avail)
+  const H = photoGridHeight(columns, gridW)
+  const left = PAGE_PAD
   // Lưới nằm giữa vùng thân trang theo chiều dọc
   const top = AREA_TOP + Math.max(0, (avail - H) / 2)
   return (
@@ -269,7 +284,7 @@ export function CoverBack({ layout = 'a' }: { layout?: 'a' | 'b' | 'team' | 'tri
       <DesktopBackground image />
       <DesktopHeader />
       <div className="absolute" style={{ left, top }}>
-        <PhotoGrid columns={COLUMNS} width={gridW} />
+        <PhotoGrid columns={columns} width={gridW} />
       </div>
       <DesktopFooter onImage />
     </div>
