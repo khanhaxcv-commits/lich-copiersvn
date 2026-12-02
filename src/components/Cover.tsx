@@ -35,6 +35,9 @@ const COVER_TEXT = {
 /** Khoảng trống thân trang (bản ngang): dưới header, trên footer (footer bắt đầu ở y = 769) */
 const BODY_TOP = 144
 const BODY_BOTTOM = 769
+/** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm) */
+const RIGHT_TOP = 240
+const RIGHT_BOTTOM = 630
 /** Bìa sau: cột chữ | cột ảnh, chia đôi 50/50; cột chữ giãn khoảng cách để cao bằng cột ảnh */
 const COL_GAP = 20
 const LEFT_W = (DESIGN.desktop.w - PAGE_PAD * 2 - COL_GAP) / 2
@@ -234,9 +237,10 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               </div>
             </div>
           </At>
-          {/* cột phải bắt đầu dưới cành mai */}
-          <At x={538} y={296} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538 }}>
-            <div className="flex flex-col gap-[15px]">
+          {/* Cột phải: nằm gọn trong vùng y 240 → 630 (dưới cành mai, trên phần sóng cam của ảnh nền).
+              4 khối (tiêu đề · đoạn văn · 5 ô dịch vụ · dải sản phẩm) dàn đều: khoảng cách giữa các khối bằng nhau */}
+          <At x={538} y={RIGHT_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538, height: RIGHT_BOTTOM - RIGHT_TOP }}>
+            <div className="flex h-full flex-col justify-between">
               <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: 44, paddingBottom: 12 }}>
                 {/* Gạch cam chỉ nằm dưới "Về Copiers": bắt đầu thẳng mép chữ "Về", đậm ở đầu, nhạt dần về cuối; ngay dưới chân chữ p */}
                 <span className="relative inline-block">
