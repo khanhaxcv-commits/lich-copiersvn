@@ -58,14 +58,14 @@ const BODY_BOTTOM = 769
  *  Đáy khối (câu "Xin chân thành cảm ơn!") phải ở trên ~y 670, nơi sóng cam của ảnh nền bắt đầu (phía phải câu) */
 const BACK_TOP = 212
 /** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm).
- *  RIGHT_TOP 258: mép trên con dê (cao hơn tiêu đề ~74px) thẳng hàng mép trên chữ "Chúc Mừng Năm Mới" ở cột trái */
-const RIGHT_TOP = 258
+ *  RIGHT_TOP 252: mép trên con dê (cao hơn tiêu đề ~74px) thẳng hàng mép trên chữ "Chúc Mừng Năm Mới" ở cột trái */
+const RIGHT_TOP = 252
 /** Bìa trước: cột trái (Chúc Mừng Năm Mới · 2027 · ảnh cửa hàng) thẳng lề trang, rộng tới cách cột phải 24px; cột phải (Về Copiers Việt Nam) */
 const FRONT_LEFT_X = PAGE_PAD
-const FRONT_LEFT_W = 494
+const FRONT_LEFT_W = 511
 /** Ảnh cửa hàng rộng hết cột trái, giữ tỉ lệ khung 478 × 273 cũ */
 const FRONT_PHOTO_H = Math.round((FRONT_LEFT_W * 273) / 478)
-const FRONT_RIGHT_X = PAGE_PAD + 518
+const FRONT_RIGHT_X = PAGE_PAD + FRONT_LEFT_W + 24
 const RIGHT_BOTTOM = 652
 /** Bìa sau: cột chữ | cột ảnh, chia đôi 50/50; cột chữ giãn khoảng cách để cao bằng cột ảnh */
 const COL_GAP = 20
@@ -144,7 +144,7 @@ function CoverHeading({ text, underlineWords = 2, after }: { text: string; under
 /** Đoạn văn; bar = false: bỏ gạch dọc cam bên trái (dùng ở "Về Copiers Việt Nam" bìa trước) */
 function Paragraph({ children, fontSize, bar = true }: { children: ReactNode; fontSize: number; bar?: boolean }) {
   return (
-    <p className={`text-stone-700 ${bar ? 'border-l-[3px] border-brand-500 pl-[0.9em]' : ''}`} style={{ fontSize, lineHeight: 1.55 }}>
+    <p className={`font-medium text-stone-700 ${bar ? 'border-l-[3px] border-brand-500 pl-[0.9em]' : ''}`} style={{ fontSize, lineHeight: 1.55 }}>
       {children}
     </p>
   )
@@ -174,7 +174,7 @@ function ServiceCards({ size }: { size: number }) {
 function ProductPill({ fontSize }: { fontSize: number }) {
   return (
     <div
-      className="flex items-center justify-center gap-[0.55em] rounded-xl border border-brand-400/30 bg-[#fff1e4] font-semibold whitespace-nowrap"
+      className="flex items-center justify-center gap-[0.55em] rounded-xl border border-brand-400/30 bg-[#fff1e4] font-bold whitespace-nowrap"
       style={{ fontSize, padding: '0.55em 1em', color: '#3b2a20' }}
     >
       {COVER_TEXT.front.products.map((p) => (
