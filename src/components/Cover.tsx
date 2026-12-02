@@ -3,7 +3,7 @@
  * Bìa trước: "Về Copiers Việt Nam" · Bìa sau: "Tri ân khách hàng".
  * Dùng chung nền, header, trang trí Tết và footer với các trang tháng (SheetParts).
  */
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { DESIGN, PAGE_PAD } from '../lib/design'
 import { AwardIcon, Fa } from './icons'
 import type { Variant } from './MonthCalendar'
@@ -11,6 +11,25 @@ import { Artwork } from '../template/Artwork'
 import { At, DesktopBackground, DesktopFooter, DesktopHeader, NAVY } from './SheetParts'
 import { asset } from '../lib/asset'
 import { TriAnPhotos } from './CoverBack'
+
+/**
+ * Chữ cam chuyển sắc cho tiêu đề lớn ("Về Copiers Việt Nam", "Tri ân khách hàng"): cam sáng ở trên → cam đỏ đậm ở dưới,
+ * thêm viền sáng mảnh + bóng ấm nhẹ để chữ nổi lên nền. Dùng cho thẻ <span> (inline).
+ * Chữ tô bằng background-clip nên phần nằm ngoài khung bị cắt: nới khung (padding) lên trên 0.32em cho dấu chồng
+ * (Ề, Ệ, â, à) và bù bằng margin âm ngang; padding dọc của span inline không làm xê dịch dòng chữ.
+ */
+const HEADING_GRADIENT: CSSProperties = {
+  padding: '0.32em 0.06em 0.14em',
+  margin: '0 -0.06em',
+  backgroundImage: 'linear-gradient(180deg,#ffa040 0%,#ff8a1f 30%,#f97316 48%,#e2500b 70%,#b8360a 92%)',
+  WebkitBackgroundClip: 'text',
+  backgroundClip: 'text',
+  WebkitTextFillColor: 'transparent',
+  color: '#ea580c', // dự phòng khi trình duyệt không tô được gradient
+  /* drop-shadow thay cho text-shadow (text-shadow sẽ đè lên chữ gradient) */
+  filter: 'drop-shadow(0 1.5px 0 rgba(255,255,255,0.9)) drop-shadow(0 3px 5px rgba(160,50,10,0.28))',
+  WebkitBoxDecorationBreak: 'clone',
+}
 
 /** Nội dung chữ trên 2 trang bìa */
 const COVER_TEXT = {
@@ -239,14 +258,16 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: 44, paddingBottom: 12 }}>
                 {/* Gạch cam chỉ nằm dưới "Về Copiers": bắt đầu thẳng mép chữ "Về", đậm ở đầu, nhạt dần về cuối; ngay dưới chân chữ p */}
                 <span className="relative inline-block">
-                  {t.front.titleLead} {t.front.titleMain.split(' ')[0]}
+                  <span style={HEADING_GRADIENT}>
+                    {t.front.titleLead} {t.front.titleMain.split(' ')[0]}
+                  </span>
                   <span
                     aria-hidden
                     className="absolute left-0 rounded-full"
                     style={{ bottom: -9, width: '100%', height: 3, background: 'linear-gradient(90deg,#ea580c 0%,#f97316 65%,rgba(249,115,22,0.25) 100%)' }}
                   />
                 </span>{' '}
-                {t.front.titleMain.split(' ').slice(1).join(' ')}
+                <span style={HEADING_GRADIENT}>{t.front.titleMain.split(' ').slice(1).join(' ')}</span>
               </h1>
               <Paragraph fontSize={15.5} bar={false}>{t.front.body}</Paragraph>
               <ServiceCards size={100} />
@@ -266,7 +287,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
             <div className="grid items-stretch" style={{ gridTemplateColumns: `${LEFT_W}px ${RIGHT_W}px`, columnGap: COL_GAP }}>
               <div className="flex flex-col justify-between gap-5">
                 <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: 44 }}>
-                  {t.back.title}
+                  <span style={HEADING_GRADIENT}>{t.back.title}</span>
                 </h1>
                 <Paragraph fontSize={15.5}>{t.back.body}</Paragraph>
                 <QuoteServicesCard size={100} />
