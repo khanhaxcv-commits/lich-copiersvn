@@ -69,9 +69,10 @@ function Photo({ src, w, h, radius = 18 }: { src: string; w: number; h: number; 
   )
 }
 
-function Paragraph({ children, fontSize }: { children: ReactNode; fontSize: number }) {
+/** Đoạn văn; bar = false: bỏ gạch dọc cam bên trái (dùng ở "Về Copiers Việt Nam" bìa trước) */
+function Paragraph({ children, fontSize, bar = true }: { children: ReactNode; fontSize: number; bar?: boolean }) {
   return (
-    <p className="border-l-[3px] border-brand-500 pl-[0.9em] text-stone-700" style={{ fontSize, lineHeight: 1.55 }}>
+    <p className={`text-stone-700 ${bar ? 'border-l-[3px] border-brand-500 pl-[0.9em]' : ''}`} style={{ fontSize, lineHeight: 1.55 }}>
       {children}
     </p>
   )
@@ -178,7 +179,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
   const t = COVER_TEXT
   return (
     <div className="relative overflow-hidden rounded-2xl bg-white" style={{ width: w, height: h }}>
-      <DesktopBackground />
+      <DesktopBackground image />
       <DesktopHeader />
 
       {cover === 'front' ? (
@@ -236,11 +237,19 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
           {/* cột phải bắt đầu dưới cành mai */}
           <At x={538} y={296} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538 }}>
             <div className="flex flex-col gap-[15px]">
-              <h1 className="leading-none font-extrabold tracking-tight" style={{ fontSize: 44 }}>
-                <span className="text-brand-500">{t.front.titleLead} </span>
-                <span className="text-brand-500">{t.front.titleMain}</span>
+              <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: 44, paddingBottom: 12 }}>
+                {/* Gạch cam chỉ nằm dưới "Về Copiers": bắt đầu thẳng mép chữ "Về", đậm ở đầu, nhạt dần về cuối; ngay dưới chân chữ p */}
+                <span className="relative inline-block">
+                  {t.front.titleLead} {t.front.titleMain.split(' ')[0]}
+                  <span
+                    aria-hidden
+                    className="absolute left-0 rounded-full"
+                    style={{ bottom: -9, width: '100%', height: 3, background: 'linear-gradient(90deg,#ea580c 0%,#f97316 65%,rgba(249,115,22,0.25) 100%)' }}
+                  />
+                </span>{' '}
+                {t.front.titleMain.split(' ').slice(1).join(' ')}
               </h1>
-              <Paragraph fontSize={15.5}>{t.front.body}</Paragraph>
+              <Paragraph fontSize={15.5} bar={false}>{t.front.body}</Paragraph>
               <ServiceCards size={100} />
               <ProductPill fontSize={14} />
             </div>
@@ -276,7 +285,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
         </>
       )}
 
-      <DesktopFooter />
+      <DesktopFooter onImage />
     </div>
   )
 }

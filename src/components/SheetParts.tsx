@@ -7,7 +7,7 @@ import { DESIGN, PAGE_PAD } from '../lib/design'
 import { BRAND } from '../brand'
 import { ClockIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, TaxIcon } from './icons'
 import { asset } from '../lib/asset'
-import { BG_THEMES, useBgTheme } from '../lib/background'
+import { COVER_BACKGROUND, MONTH_BACKGROUND } from '../lib/background'
 
 export const NAVY = '#1c2d6b'
 
@@ -41,10 +41,9 @@ export function At({ x, y, children, style }: { x: number; y: number; children: 
   )
 }
 
-/** Nền tổng thể của tờ lịch: màu do khách chọn ở ô "Màu nền" (xem lib/background.ts) */
-export function DesktopBackground() {
-  const theme = useBgTheme()
-  return <div className="absolute inset-0" style={{ background: BG_THEMES[theme].css }} />
+/** Nền tổng thể của tờ lịch (xem lib/background.ts): image = true → ảnh nền (bìa), còn lại → "Cam đào" (trang tháng) */
+export function DesktopBackground({ image = false }: { image?: boolean } = {}) {
+  return <div className="absolute inset-0" style={{ background: image ? COVER_BACKGROUND : MONTH_BACKGROUND }} />
 }
 
 /* ---------- Tên công ty + slogan ở giữa header ---------- */
@@ -55,7 +54,7 @@ function CompanyCentered() {
       <div
         className="font-extrabold uppercase"
         style={{
-          fontSize: 24,
+          fontSize: 30,
           letterSpacing: '0.012em',
           lineHeight: 1.2,
           /* Chữ tô bằng background-clip nên phần nào nằm ngoài khung sẽ bị cắt mất.
@@ -75,9 +74,9 @@ function CompanyCentered() {
       >
         {BRAND.companyName}
       </div>
-      <div className="mt-[7px] flex items-center gap-[14px] leading-none">
+      <div className="mt-[8px] flex items-center gap-[16px] leading-none">
         <span className="h-[1.5px] flex-1 rounded-full" style={{ background: 'linear-gradient(90deg, rgba(234,88,12,0) 0%, rgba(234,88,12,0.75) 100%)' }} />
-        <span className="font-semibold" style={{ fontSize: 15.5, letterSpacing: '0.02em', color: '#9a3b12' }}>
+        <span className="font-semibold" style={{ fontSize: 18, letterSpacing: '0.02em', color: '#9a3b12' }}>
           {BRAND.slogan}
         </span>
         <span className="h-[1.5px] flex-1 rounded-full" style={{ background: 'linear-gradient(270deg, rgba(234,88,12,0) 0%, rgba(234,88,12,0.75) 100%)' }} />
@@ -139,12 +138,13 @@ function FooterDivider() {
   return <span className="h-11 w-px shrink-0 bg-white/60" />
 }
 
-export function DesktopFooter() {
+/** Footer liên hệ. onImage = true (trang bìa): không tô nền cam vì ảnh nền đã có sẵn dải cam ở đáy */
+export function DesktopFooter({ onImage = false }: { onImage?: boolean } = {}) {
   const [hoursDays, hoursTime] = BRAND.hours.split(': ')
   return (
     <div
       className="absolute inset-x-0 bottom-0 flex h-[80px] items-center justify-center gap-[13px] px-4 text-[13.5px] leading-[1.4] font-medium whitespace-nowrap text-white"
-      style={{ background: 'linear-gradient(90deg,#f76707 0%,#f97316 50%,#e8590c 100%)' }}
+      style={onImage ? undefined : { background: 'linear-gradient(90deg,#f76707 0%,#f97316 50%,#e8590c 100%)' }}
     >
       {/* Mã QR: nền trắng + viền trắng để máy quét đọc được trên nền cam */}
       <div className="shrink-0 rounded-lg bg-white p-1" style={{ width: 68, height: 68 }}>

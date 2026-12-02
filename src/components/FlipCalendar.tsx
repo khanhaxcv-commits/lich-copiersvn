@@ -5,7 +5,6 @@ import { CalendarSheet } from './CalendarSheet'
 import type { Variant } from './MonthCalendar'
 import { Fa } from './icons'
 import { PrintSheet } from './PrintSheet'
-import { BG_THEMES, setBgTheme, useBgTheme, type BgTheme } from '../lib/background'
 
 /** Số trang trong cuốn lịch: 0 = bìa trước, 1 = giới thiệu, 2–13 = tháng 1–12, 14 = bìa sau */
 type Page = number
@@ -142,36 +141,6 @@ function SideToggle({ side, onChange }: { side: Side; onChange: (s: Side) => voi
         </button>
       ))}
     </div>
-  )
-}
-
-/** Ô chọn màu nền tờ lịch, đặt dưới nút đổi mặt */
-function BgPicker() {
-  const theme = useBgTheme()
-  return (
-    <label className="flex w-[92px] flex-col items-center gap-1.5 rounded-2xl bg-white p-1.5 pt-2.5 shadow-md">
-      <span className="flex items-center gap-1.5 text-[13px] leading-tight font-semibold text-brand-600">
-        <Fa name="palette" className="text-[15px]" />
-        Màu nền
-      </span>
-      {/* Ô xem trước màu đang chọn */}
-      <span aria-hidden className="block h-7 w-full rounded-lg border border-brand-400/30" style={{ background: BG_THEMES[theme].css }} />
-      <span className="relative block w-full">
-        <select
-          value={theme}
-          onChange={(e) => setBgTheme(e.target.value as BgTheme)}
-          className="w-full cursor-pointer appearance-none rounded-lg border border-brand-400/40 bg-brand-50 py-1.5 pr-3.5 pl-1 text-[12px] font-semibold tracking-tight text-brand-600 outline-none focus:border-brand-500"
-        >
-          {(Object.keys(BG_THEMES) as BgTheme[]).map((k) => (
-            <option key={k} value={k}>
-              {BG_THEMES[k].label}
-            </option>
-          ))}
-        </select>
-        {/* Mũi tên tự vẽ (mũi tên mặc định của trình duyệt chiếm chỗ, đè lên chữ) */}
-        <Fa name="chevron-down" className="pointer-events-none absolute top-1/2 right-1 -translate-y-1/2 text-[9px] text-brand-600" />
-      </span>
-    </label>
   )
 }
 
@@ -373,10 +342,9 @@ export function FlipCalendar() {
 
         <Binding />
 
-        {/* Đổi mặt lịch + chọn màu nền: cột dọc sát cạnh trái tờ lịch (chỉ bản máy tính) */}
-        <div className="absolute top-1/2 right-full mr-5 flex -translate-y-1/2 flex-col gap-3 max-sm:hidden">
+        {/* Đổi mặt lịch: cột dọc sát cạnh trái tờ lịch (chỉ bản máy tính) */}
+        <div className="absolute top-1/2 right-full mr-5 -translate-y-1/2 max-sm:hidden">
           <SideToggle side={side} onChange={switchSide} />
-          <BgPicker />
         </div>
       </div>
 

@@ -207,8 +207,8 @@ const tileH = (w: number, ratio: number) => (w - 2 * BORDER) / ratio + 2 * BORDE
 const TRI_AN_DIR = asset('/gallery/tri-an-mat-truoc/web')
 const TRI_AN = {
   team: { src: asset('/brand/doi-ngu-cong-ty-cp-copiers-viet-nam.jpg'), alt: 'Đội ngũ Công ty CP Copiers Việt Nam', ratio: 2048 / 1152 },
-  /** Ảnh gốc: tri-an-mat-truoc/DJI_20261201124235_0229_D.JPG (3840 × 2160), bản nén 1600 × 900 */
-  showroom: { src: `${TRI_AN_DIR}/showroom-giang-sinh.jpg`, alt: 'Showroom Copiers Việt Nam mùa Giáng sinh', ratio: 1600 / 900 },
+  /** Ảnh gốc: tri-an-mat-truoc/DJI_20260808154518_0427_D.JPG (3840 × 2160), bản nén 1600 × 900 */
+  showroom: { src: `${TRI_AN_DIR}/doan-du-lich-bien.jpg`, alt: 'Cả đoàn Copiers Việt Nam du lịch biển', ratio: 1600 / 900 },
   c: { src: `${TRI_AN_DIR}/trao-doi-ky-thuat.jpg`, alt: 'Trao đổi kỹ thuật tại xưởng', ratio: 960 / 1280 },
   d: { src: `${TRI_AN_DIR}/kiem-tra-may.jpg`, alt: 'Kiểm tra máy trước khi giao', ratio: 1080 / 1920 },
 }
@@ -259,12 +259,12 @@ export function CoverBack({ layout = 'a' }: { layout?: 'a' | 'b' | 'team' | 'tri
   const top = AREA_TOP + Math.max(0, (AREA_BOTTOM - AREA_TOP - H) / 2)
   return (
     <div className="relative overflow-hidden rounded-2xl bg-white" style={{ width: w, height: h }}>
-      <DesktopBackground />
+      <DesktopBackground image />
       <DesktopHeader />
       <div className="absolute" style={{ left: PAGE_PAD, top }}>
         <PhotoGrid columns={COLUMNS} width={gridW} />
       </div>
-      <DesktopFooter />
+      <DesktopFooter onImage />
     </div>
   )
 }
