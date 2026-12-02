@@ -52,15 +52,20 @@ const COVER_TEXT = {
 }
 
 /** Khoảng trống thân trang (bản ngang): dưới header, trên footer (footer bắt đầu ở y = 769) */
-const BODY_TOP = 184 // ngay dưới header (HEADER_Y 78 + cao 100 + khe 6)
+const BODY_TOP = 161 // ngay dưới header (HEADER_Y 55 + cao 100 + khe 6)
 const BODY_BOTTOM = 769
+/** Bìa sau: mép trên khối nội dung (tiêu đề "Tri ân khách hàng"), cách chân logo ~60px.
+ *  Đáy khối (câu "Xin chân thành cảm ơn!") phải ở trên ~y 670, nơi sóng cam của ảnh nền bắt đầu (phía phải câu) */
+const BACK_TOP = 212
 /** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm) */
 const RIGHT_TOP = 240
 const RIGHT_BOTTOM = 630
 /** Bìa sau: cột chữ | cột ảnh, chia đôi 50/50; cột chữ giãn khoảng cách để cao bằng cột ảnh */
 const COL_GAP = 20
-const LEFT_W = (DESIGN.desktop.w - PAGE_PAD * 2 - COL_GAP) / 2
-const RIGHT_W = LEFT_W
+/** Bìa sau: cột ảnh bên phải rộng 487px (hẹp hơn cột chữ 80px) để bộ ảnh thấp lại,
+ *  cả khối nằm gọn giữa header và dải sóng cam của ảnh nền */
+const RIGHT_W = 487
+const LEFT_W = DESIGN.desktop.w - PAGE_PAD * 2 - COL_GAP - RIGHT_W
 
 /* ---------- Biểu tượng dịch vụ (Font Awesome Pro) ---------- */
 const ServiceIcons = {
@@ -91,10 +96,10 @@ function Photo({ src, w, h, radius = 18 }: { src: string; w: number; h: number; 
   )
 }
 
-/** Tách chữ theo dấu \n thành các đoạn riêng (mỗi đoạn xuống dòng, không chừa khoảng cách giữa 2 đoạn) */
+/** Tách chữ theo dấu \n thành các đoạn riêng (mỗi đoạn xuống dòng, cách đoạn trên 0.4em) */
 function splitParas(text: string) {
   return text.split('\n').map((line, i) => (
-    <span key={i} className="block">
+    <span key={i} className="block" style={i ? { marginTop: '0.4em' } : undefined}>
       {line}
     </span>
   ))
@@ -338,12 +343,9 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
       ) : (
         <>
           {/* Hai cột cùng mép trên (ngang tiêu đề Tri ân khách hàng) và cùng đáy; lời cảm ơn ở giữa trang bên dưới */}
-          {/* Cả khối nội dung căn giữa theo chiều dọc trong khoảng trống giữa header và footer */}
-          <At
-            x={PAGE_PAD}
-            y={BODY_TOP}
-            style={{ width: DESIGN.desktop.w - PAGE_PAD * 2, height: BODY_BOTTOM - BODY_TOP, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
-          >
+          {/* Cả khối nội dung bắt đầu ở BACK_TOP (chừa khoảng thoáng dưới header); câu "Xin chân thành cảm ơn!" ở cuối khối
+              nằm trên nền kem, không lẫn vào dải sóng cam của ảnh nền */}
+          <At x={PAGE_PAD} y={BACK_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD * 2, display: 'flex', flexDirection: 'column' }}>
             <div className="grid items-stretch" style={{ gridTemplateColumns: `${LEFT_W}px ${RIGHT_W}px`, columnGap: COL_GAP }}>
               <div className="flex flex-col justify-between gap-5">
                 {/* Tiêu đề + đoạn mô tả đi liền nhau (cùng kiểu với "Về Copiers Việt Nam" ở bìa trước, không có con dê) */}
@@ -359,7 +361,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
                 <TriAnPhotos width={RIGHT_W} />
               </div>
             </div>
-            <div className="mt-[34px]">
+            <div className="mt-[16px]">
               <Thanks fontSize={22} color="#ea580c" />
             </div>
           </At>

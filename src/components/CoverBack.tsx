@@ -133,8 +133,8 @@ const COLUMNS_TRI_AN_SAU: Column[] = [
 const GAP = 12
 /** Viền trắng quanh mỗi ảnh (px) */
 const BORDER = 5
-/** Vùng thân trang dành cho lưới ảnh: dưới header (HEADER_Y 78 + cao 100 + khe 6), trên footer */
-const AREA_TOP = 184
+/** Vùng thân trang dành cho lưới ảnh: dưới header (HEADER_Y 55 + cao 100 + khe 6), trên footer */
+const AREA_TOP = 161
 const AREA_BOTTOM = 757
 
 /**
