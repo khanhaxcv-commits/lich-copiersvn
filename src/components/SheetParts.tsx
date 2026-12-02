@@ -78,10 +78,12 @@ function CompanyCentered() {
         style={{
           fontSize: 24,
           letterSpacing: '0.012em',
-          /* line-height rộng để dấu tiếng Việt (Ổ, Ầ, Ệ) không bị cắt khi tô chữ bằng background-clip */
-          lineHeight: 1.35,
-          margin: '-0.12em 0 -0.08em',
-          backgroundImage: 'linear-gradient(180deg, #f9822a 0%, #ec5f12 48%, #c9420a 100%)',
+          lineHeight: 1.2,
+          /* Chữ tô bằng background-clip nên phần nào nằm ngoài khung sẽ bị cắt mất.
+             Nới khung lên trên 0.4em cho dấu chồng (Ổ, Ầ, Ệ) và bù lại bằng margin âm để vị trí chữ không đổi. */
+          padding: '0.4em 0.08em 0.15em',
+          margin: '-0.4em -0.08em -0.15em',
+          backgroundImage: 'linear-gradient(180deg, #f9822a 0%, #f9822a 30%, #ec5f12 56%, #c9420a 82%, #c9420a 100%)',
           WebkitBackgroundClip: 'text',
           backgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
@@ -105,8 +107,9 @@ function CompanyCentered() {
   )
 }
 
-/** Header 3 cụm cùng chiều cao, ngăn bằng 2 vạch đứng: logo | tên công ty + slogan | năm 2027 + cành mai */
-export function DesktopHeader({ pad = PAGE_PAD }: { pad?: number } = {}) {
+/** Header 3 cụm cùng chiều cao, ngăn bằng 2 vạch đứng: logo | tên công ty + slogan | năm 2027 + cành mai.
+ *  showYear = false: bỏ chữ 2027, chỉ giữ cành mai (phóng to) — dùng riêng cho mặt trước bìa trước. */
+export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: number; showYear?: boolean } = {}) {
   return (
     /* 3 cột: logo | tên công ty | năm 2027. Hai cột ngoài cùng rộng 1fr nên tên công ty luôn nằm đúng giữa trang */
     <At
@@ -137,15 +140,21 @@ export function DesktopHeader({ pad = PAGE_PAD }: { pad?: number } = {}) {
           alt=""
           draggable={false}
           className="pointer-events-none absolute select-none"
-          style={{ height: 'auto', width: 214, right: -49, top: 42, maxWidth: 'none', zIndex: 1 }}
+          style={
+            showYear
+              ? { height: 'auto', width: 214, right: -49, top: 42, maxWidth: 'none', zIndex: 1 }
+              : { height: 'auto', width: 248, right: -49, top: -69, maxWidth: 'none', zIndex: 1 }
+          }
         />
-        <img
-          src={asset('/covers/year.png')}
-          alt="2027"
-          draggable={false}
-          className="relative"
-          style={{ height: 88, width: 'auto', zIndex: 2 }}
-        />
+        {showYear && (
+          <img
+            src={asset('/covers/year.png')}
+            alt="2027"
+            draggable={false}
+            className="relative"
+            style={{ height: 88, width: 'auto', zIndex: 2 }}
+          />
+        )}
       </div>
     </At>
   )

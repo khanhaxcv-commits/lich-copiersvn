@@ -178,7 +178,8 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
   return (
     <div className="relative overflow-hidden rounded-2xl bg-white" style={{ width: w, height: h }}>
       <DesktopBackground />
-      <DesktopHeader />
+      {/* Mặt trước bìa trước: bỏ chữ 2027 ở header (trang đã có chữ 2027 lớn), chỉ giữ cành mai */}
+      <DesktopHeader showYear={cover !== 'front'} />
 
       {cover === 'front' ? (
         <>
