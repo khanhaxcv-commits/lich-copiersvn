@@ -5,14 +5,15 @@ import type { Side } from '../lib/design'
 
 export type Variant = 'desktop' | 'mobile'
 
+/** full: tiêu đề cột bản ngang · en: thứ viết tắt tiếng Anh in dưới (bản ngang) · short: bản điện thoại */
 const WEEKDAYS = [
-  { full: 'Thứ 2', short: 'T2' },
-  { full: 'Thứ 3', short: 'T3' },
-  { full: 'Thứ 4', short: 'T4' },
-  { full: 'Thứ 5', short: 'T5' },
-  { full: 'Thứ 6', short: 'T6' },
-  { full: 'Thứ 7', short: 'T7' },
-  { full: 'Chủ nhật', short: 'CN' },
+  { full: 'Thứ 2', en: 'Mon', short: 'T2' },
+  { full: 'Thứ 3', en: 'Tue', short: 'T3' },
+  { full: 'Thứ 4', en: 'Wed', short: 'T4' },
+  { full: 'Thứ 5', en: 'Thu', short: 'T5' },
+  { full: 'Thứ 6', en: 'Fri', short: 'T6' },
+  { full: 'Thứ 7', en: 'Sat', short: 'T7' },
+  { full: 'Chủ nhật', en: 'Sun', short: 'CN' },
 ]
 
 const EN_MONTHS = [
@@ -26,8 +27,8 @@ const SIZES = {
   desktopCompact: { title: 34, en: 22, head: 18, num: 26, lunar: 14, holiday: 11 },
   mobile: { title: 26, en: 15, head: 13, num: 22, lunar: 11, holiday: 8.5 },
 }
-/** Chiều cao 1 hàng ngày (px) ở bản ngang (tháng ≤ 5 hàng): 5 hàng + hàng thứ khớp đúng chiều cao cột phải (524px) */
-const ROW_H = 96.8
+/** Chiều cao 1 hàng ngày (px) ở bản ngang (tháng ≤ 5 hàng): 5 hàng + hàng thứ (2 dòng: Thứ 2 / Mon, cao 46px) khớp đúng chiều cao cột phải (524px) */
+const ROW_H = 95.2
 type Size = (typeof SIZES)['desktop']
 
 function headerColor(i: number): string {
@@ -206,12 +207,22 @@ export function MonthCalendar({
           {WEEKDAYS.map((w, i) => (
             <div
               key={w.full}
-              className={`${desktop ? 'py-[10px]' : 'py-2'} text-center leading-none font-semibold text-white ${headerColor(i)} ${
+              className={`${desktop ? 'py-[6px]' : 'py-2'} text-center leading-none font-semibold text-white ${headerColor(i)} ${
                 i < 6 ? 'border-r border-white/30' : ''
               }`}
               style={{ fontSize: size.head }}
             >
-              {desktop ? w.full : w.short}
+              {desktop ? (
+                <>
+                  {w.full}
+                  {/* Thứ viết tắt tiếng Anh ngay dưới */}
+                  <span className="mt-[3px] block font-medium opacity-90" style={{ fontSize: '0.72em' }}>
+                    {w.en}
+                  </span>
+                </>
+              ) : (
+                w.short
+              )}
             </div>
           ))}
         </div>
