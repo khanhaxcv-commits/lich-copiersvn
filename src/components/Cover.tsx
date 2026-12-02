@@ -58,10 +58,13 @@ const BODY_BOTTOM = 769
  *  Đáy khối (câu "Xin chân thành cảm ơn!") phải ở trên ~y 670, nơi sóng cam của ảnh nền bắt đầu (phía phải câu) */
 const BACK_TOP = 212
 /** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm).
- *  RIGHT_TOP 262: mép trên con dê (cao hơn tiêu đề ~74px) thẳng hàng mép trên chữ "Chúc Mừng Năm Mới" ở cột trái */
-const RIGHT_TOP = 262
-/** Bìa trước: mép trái cột trái (Chúc Mừng Năm Mới · 2027 · ảnh cửa hàng, rộng 478) và cột phải (Về Copiers Việt Nam) */
-const FRONT_LEFT_X = PAGE_PAD + 16
+ *  RIGHT_TOP 258: mép trên con dê (cao hơn tiêu đề ~74px) thẳng hàng mép trên chữ "Chúc Mừng Năm Mới" ở cột trái */
+const RIGHT_TOP = 258
+/** Bìa trước: cột trái (Chúc Mừng Năm Mới · 2027 · ảnh cửa hàng) thẳng lề trang, rộng tới cách cột phải 24px; cột phải (Về Copiers Việt Nam) */
+const FRONT_LEFT_X = PAGE_PAD
+const FRONT_LEFT_W = 494
+/** Ảnh cửa hàng rộng hết cột trái, giữ tỉ lệ khung 478 × 273 cũ */
+const FRONT_PHOTO_H = Math.round((FRONT_LEFT_W * 273) / 478)
 const FRONT_RIGHT_X = PAGE_PAD + 518
 const RIGHT_BOTTOM = 652
 /** Bìa sau: cột chữ | cột ảnh, chia đôi 50/50; cột chữ giãn khoảng cách để cao bằng cột ảnh */
@@ -259,7 +262,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
           <At
             x={FRONT_LEFT_X}
             y={BODY_TOP}
-            style={{ width: 478, height: BODY_BOTTOM - BODY_TOP, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
+            style={{ width: FRONT_LEFT_W, height: BODY_BOTTOM - BODY_TOP, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
           >
             {/* Khối 1: Chúc Mừng Năm Mới (ảnh 2062 × 474) + 2 chùm pháo hoa trang trí */}
             <div className="relative mx-auto" style={{ width: 360 }}>
@@ -300,9 +303,9 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
             {/* Khối 3: ảnh đội ngũ. paddingBottom cho ô "10+" thò xuống 38px */}
             <div style={{ marginTop: 30, paddingBottom: 38 }}>
               {/* ảnh ngang 16:9 → khung chữ nhật đúng tỉ lệ để thấy trọn ảnh */}
-              <div className="relative" style={{ width: 478, height: 273 }}>
+              <div className="relative" style={{ width: FRONT_LEFT_W, height: FRONT_PHOTO_H }}>
                 <div className="relative">
-                  <Photo src={t.front.photo} w={478} h={273} radius={12} />
+                  <Photo src={t.front.photo} w={FRONT_LEFT_W} h={FRONT_PHOTO_H} radius={12} />
                 </div>
                 {/* ô thông tin chữ nhật đè góc dưới trái ảnh */}
                 <div
