@@ -5,7 +5,7 @@ import { CalendarSheet } from './CalendarSheet'
 
 /**
  * Xuất TOÀN BỘ cuốn lịch ra một file PDF: dựng lần lượt từng trang (mặt trước rồi mặt sau) trong một khung ẩn,
- * sau đó mở hộp thoại in của trình duyệt — chọn "Lưu dưới dạng PDF". Mỗi trang là một tờ khổ 21 × 16 cm
+ * sau đó mở hộp thoại in của trình duyệt — chọn "Lưu dưới dạng PDF". Mỗi trang là một tờ khổ 22 × 16 cm
  * (khổ giấy do index.css, @media print quy định). PDF là vector: chữ sắc nét, chọn được.
  *
  * Thứ tự: bìa trước (trang giới thiệu — trước, sau), tháng 01 … 12, bìa sau → tổng PAGE_COUNT × 2 trang,
@@ -14,7 +14,7 @@ import { CalendarSheet } from './CalendarSheet'
 const PRINT_SIDES: Side[] = ['front', 'back']
 
 /**
- * Tỉ lệ thu tờ lịch 1114 px thiết kế về 21 cm (≈ 793,7 px) — hơi nhỏ hơn để không tràn sang trang thứ hai.
+ * Tỉ lệ thu tờ lịch 1167 × 849 px thiết kế về 22 × 16 cm (≈ 831,5 × 604,7 px) — hơi nhỏ hơn để không tràn sang trang thứ hai.
  * Dùng CSS zoom (đổi cả kích thước layout) chứ không dùng transform, vì transform khiến trình duyệt cắt trang in sai.
  */
 const PRINT_SCALE = 0.712

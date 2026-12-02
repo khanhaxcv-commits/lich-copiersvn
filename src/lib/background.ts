@@ -9,7 +9,8 @@ import { asset } from './asset'
 /** Ảnh nền bìa: kem sáng, sóng cam ở đáy trang (nằm dưới footer).
  *  Ảnh gốc: public/brand/background-print-enhanced.png (3,9 MB);
  *  web dùng bản nén public/brand/web/background.jpg (2320 × 1744, ~300 KB). Màu #fdf0e2 hiện trong lúc ảnh chưa tải xong. */
-export const COVER_BACKGROUND = `#fdf0e2 url("${asset('/brand/web/background.jpg')}") center bottom / cover no-repeat`
+// 100% 100%: ảnh phủ đúng khung tờ lịch (ngang giãn nhẹ ~3% cho khổ 22 × 16), để dải sóng cam ở đáy giữ nguyên độ cao
+export const COVER_BACKGROUND = `#fdf0e2 url("${asset('/brand/web/background.jpg')}") center bottom / 100% 100% no-repeat`
 
 /** Nền "Cam đào" của trang tháng: kem nhạt ở góc trái trên → cam đào ở góc phải dưới, thêm 2 quầng màu ở 2 góc */
 export const MONTH_BACKGROUND =

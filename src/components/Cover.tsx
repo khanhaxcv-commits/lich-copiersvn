@@ -59,6 +59,9 @@ const BODY_BOTTOM = 769
 const BACK_TOP = 212
 /** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm) */
 const RIGHT_TOP = 240
+/** Bìa trước: mép trái cột trái (Chúc Mừng Năm Mới · 2027 · ảnh cửa hàng, rộng 478) và cột phải (Về Copiers Việt Nam) */
+const FRONT_LEFT_X = PAGE_PAD + 16
+const FRONT_RIGHT_X = PAGE_PAD + 518
 const RIGHT_BOTTOM = 630
 /** Bìa sau: cột chữ | cột ảnh, chia đôi 50/50; cột chữ giãn khoảng cách để cao bằng cột ảnh */
 const COL_GAP = 20
@@ -253,7 +256,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               1. Chữ "Chúc Mừng Năm Mới"  2. Chữ "2027" (2 ảnh chữ căn giữa theo bề ngang cột)  3. Ảnh đội ngũ + ô "10+ Năm kinh nghiệm"
               (đã bỏ khối cam lệch góc sau ảnh; vị trí các khối giữ nguyên như trước) */}
           <At
-            x={PAGE_PAD + 16}
+            x={FRONT_LEFT_X}
             y={BODY_TOP}
             style={{ width: 478, height: BODY_BOTTOM - BODY_TOP, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
           >
@@ -316,7 +319,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
           </At>
           {/* Cột phải: bắt đầu ở y 240, nằm trên phần sóng cam của ảnh nền (không quá RIGHT_BOTTOM).
               3 khối cách đều nhau 30px: (tiêu đề + đoạn văn sát nhau 12px) · 5 ô dịch vụ · dải sản phẩm */}
-          <At x={538} y={RIGHT_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538, maxHeight: RIGHT_BOTTOM - RIGHT_TOP }}>
+          <At x={FRONT_RIGHT_X} y={RIGHT_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD - FRONT_RIGHT_X, maxHeight: RIGHT_BOTTOM - RIGHT_TOP }}>
             <div className="flex flex-col gap-[30px]">
               {/* Tiêu đề + đoạn mô tả đi liền nhau */}
               <div className="flex flex-col gap-[12px]">

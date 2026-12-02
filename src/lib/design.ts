@@ -14,7 +14,9 @@ interface Box {
 }
 
 /** Lề trái/phải của nội dung tờ lịch (px, bản ngang): mọi khối dùng chung để hai bên đối xứng */
-export const PAGE_PAD = 20
+/** Phần lề thêm mỗi bên khi nới khổ 21 → 22 cm: (1167 − 1114) / 2. Nội dung giữ nguyên như khổ 21 cm, chỉ dịch vào giữa */
+export const SIDE_EXTRA = 26.5
+export const PAGE_PAD = 20 + SIDE_EXTRA
 
 /** Mép trên của header (logo · tên công ty). Đặt thấp (55px) để lỗ đục đóng lò xo khi in không làm rách logo */
 export const HEADER_Y = 55
@@ -25,8 +27,8 @@ export const MONTH_PAD = PAGE_PAD
 export const DESIGN: Record<'desktop' | 'mobile', { w: number; h: number; sides: Record<Side, { calendar: Box }> }> = {
   /** Lịch ngang (máy tính, máy tính bảng) */
   desktop: {
-    w: 1114,
-    h: 849, // 21 × 16 cm (khổ in ngang)
+    w: 1167,
+    h: 849, // 22 × 16 cm (khổ in ngang); trước là 1114 px = 21 cm, nới thêm 1 cm (lề 2 bên, SIDE_EXTRA) vì in thực tế bị hụt bề ngang
     sides: {
       // Lịch bắt đầu dưới header (HEADER_Y + 100 + khe 16) và kết thúc ở 759.4 (trên footer)
       front: { calendar: { x: MONTH_PAD, y: 171, w: 700, h: 588.4 } },
