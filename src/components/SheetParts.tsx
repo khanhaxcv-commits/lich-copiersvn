@@ -86,9 +86,9 @@ function CompanyCentered() {
   )
 }
 
-/** Header 3 cụm cùng chiều cao: logo | tên công ty + slogan | năm 2027 + cành mai.
- *  showYear = false: bỏ chữ 2027, chỉ giữ cành mai (phóng to) — dùng riêng cho mặt trước bìa trước. */
-export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: number; showYear?: boolean } = {}) {
+/** Header dùng chung cho mọi trang (theo header bìa trước): logo | tên công ty + slogan | cành mai (phóng to, không có chữ 2027).
+ *  showYear = true: hiện lại chữ 2027 cạnh cành mai (hiện không trang nào dùng, giữ lại để đổi lại khi cần). */
+export function DesktopHeader({ pad = PAGE_PAD, showYear = false }: { pad?: number; showYear?: boolean } = {}) {
   return (
     /* 3 cột: logo | tên công ty | năm 2027. Hai cột ngoài cùng rộng 1fr nên tên công ty luôn nằm đúng giữa trang */
     <At
@@ -100,7 +100,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: numbe
         display: 'grid',
         gridTemplateColumns: '1fr auto 1fr',
         alignItems: 'center',
-        zIndex: 30, // header (2027 + cành mai) luôn nằm trên mọi ảnh của trang
+        zIndex: 30, // header (cành mai) luôn nằm trên mọi ảnh của trang
       }}
     >
       <div className="flex justify-start">
@@ -108,7 +108,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = true }: { pad?: numbe
       </div>
       <CompanyCentered />
       <div className="relative flex justify-end">
-        {/* Cành mai + đèn lồng: bám góc phải trên của trang, nằm sau chữ 2027 */}
+        {/* Cành mai + đèn lồng: bám góc phải trên của trang */}
         <img
           src={asset('/brand/Yellow%20Apricot%20Blossoms%20with%20Red%20Lanterns.png')}
           alt=""
