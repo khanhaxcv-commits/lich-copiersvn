@@ -189,7 +189,7 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
         <>
           {/* Cột trái gồm 3 khối xếp dọc, cả cột căn giữa theo chiều dọc giữa header và footer:
               1. Chữ "Chúc Mừng Năm Mới"  2. Chữ "2027"  3. Ảnh đội ngũ + ô "10+ Năm kinh nghiệm"
-              +16: khối cam lệch ra trái 16px nên mép ngoài của khối cam thẳng lề trang */}
+              (đã bỏ khối cam lệch góc sau ảnh; vị trí các khối giữ nguyên như trước) */}
           <At
             x={PAGE_PAD + 16}
             y={BODY_TOP}
@@ -211,15 +211,10 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               className="block select-none"
               style={{ width: 357, height: 'auto', marginTop: 10 }}
             />
-            {/* Khối 3: ảnh đội ngũ. marginTop chừa chỗ cho khối cam lệch lên 16px; paddingBottom cho ô "10+" thò xuống 38px */}
+            {/* Khối 3: ảnh đội ngũ. paddingBottom cho ô "10+" thò xuống 38px */}
             <div style={{ marginTop: 30, paddingBottom: 38 }}>
               {/* ảnh ngang 16:9 → khung chữ nhật đúng tỉ lệ để thấy trọn ảnh */}
               <div className="relative" style={{ width: 478, height: 273 }}>
-                {/* khối cam lệch góc phía sau ảnh */}
-                <div
-                  className="absolute rounded-2xl"
-                  style={{ left: -16, top: -16, width: 250, height: 190, background: 'linear-gradient(135deg,#fdba74,#f97316)' }}
-                />
                 <div className="relative">
                   <Photo src={t.front.photo} w={478} h={273} radius={12} />
                 </div>

@@ -47,7 +47,7 @@ export function DesktopBackground({ image = false }: { image?: boolean } = {}) {
 }
 
 /* ---------- Tên công ty + slogan ở giữa header ---------- */
-/** Tên công ty (chữ cam chuyển sắc) + slogan có nét ngang hai bên. Chữ đứng thẳng, không nghiêng. */
+/** Tên công ty (chữ cam) + slogan có nét ngang hai bên. Chữ đứng thẳng, không nghiêng. */
 function CompanyCentered() {
   return (
     <div className="flex flex-col items-stretch whitespace-nowrap">
@@ -57,17 +57,9 @@ function CompanyCentered() {
           fontSize: 30,
           letterSpacing: '0.012em',
           lineHeight: 1.2,
-          /* Chữ tô bằng background-clip nên phần nào nằm ngoài khung sẽ bị cắt mất.
-             Nới khung lên trên 0.4em cho dấu chồng (Ổ, Ầ, Ệ) và bù lại bằng margin âm để vị trí chữ không đổi. */
-          padding: '0.4em 0.08em 0.15em',
-          margin: '-0.4em -0.08em -0.15em',
-          backgroundImage: 'linear-gradient(180deg, #f9822a 0%, #f9822a 30%, #ec5f12 56%, #c9420a 82%, #c9420a 100%)',
-          WebkitBackgroundClip: 'text',
-          backgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
-          color: '#e0520a', // dự phòng khi trình duyệt không tô được gradient
-          /* drop-shadow thay cho text-shadow (text-shadow sẽ đè lên chữ gradient): viền sáng mảnh + bóng ấm rất nhẹ */
-          filter: 'drop-shadow(0 1px 0 rgba(255,255,255,0.95)) drop-shadow(0 1.5px 2px rgba(154,52,18,0.2))',
+          /* Một màu cam đơn (không chuyển sắc) + viền sáng mảnh và bóng ấm rất nhẹ cho chữ nổi trên nền */
+          color: '#e8590c',
+          textShadow: '0 1px 0 rgba(255,255,255,0.95), 0 1.5px 2px rgba(154,52,18,0.2)',
           WebkitFontSmoothing: 'antialiased',
           textRendering: 'geometricPrecision',
         }}
