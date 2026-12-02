@@ -209,7 +209,8 @@ const TRI_AN = {
   team: { src: asset('/brand/doi-ngu-cong-ty-cp-copiers-viet-nam.jpg'), alt: 'Đội ngũ Công ty CP Copiers Việt Nam', ratio: 2048 / 1152 },
   /** Ảnh gốc: tri-an-mat-truoc/DJI_20260808154518_0427_D.JPG (3840 × 2160), bản nén 1600 × 900 */
   showroom: { src: `${TRI_AN_DIR}/doan-du-lich-bien.jpg`, alt: 'Cả đoàn Copiers Việt Nam du lịch biển', ratio: 1600 / 900 },
-  c: { src: `${TRI_AN_DIR}/trao-doi-ky-thuat.jpg`, alt: 'Trao đổi kỹ thuật tại xưởng', ratio: 960 / 1280 },
+  /** Ảnh gốc: tri-an-mat-truoc/imgi_54_0cca8912-….jpg (1920 × 1080, ảnh ngang) → cắt dọc 3:4 lấy 2 kỹ thuật viên, 810 × 1080 */
+  c: { src: `${TRI_AN_DIR}/ky-thuat-vien-xuong.jpg`, alt: 'Kỹ thuật viên kiểm tra máy tại xưởng', ratio: 810 / 1080 },
   d: { src: `${TRI_AN_DIR}/kiem-tra-may.jpg`, alt: 'Kiểm tra máy trước khi giao', ratio: 1080 / 1920 },
 }
 
