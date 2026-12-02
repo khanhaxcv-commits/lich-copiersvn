@@ -37,21 +37,22 @@ const COVER_TEXT = {
     titleLead: 'Về',
     titleMain: 'Copiers Việt Nam',
     ribbon: 'Có thương hiệu. Triệu niềm tin',
-    body: 'Từ năm 2015, Copiers Việt Nam đồng hành cùng các doanh nghiệp trong việc lựa chọn, sử dụng và duy trì thiết bị văn phòng. Chúng tôi hướng đến sự ổn định trong vận hành, giá cả cạnh tranh, minh bạch trong giao dịch và trách nhiệm trong từng dịch vụ.',
+    // \n = xuống dòng thành đoạn mới
+    body: 'Từ năm 2015, Copiers Việt Nam đồng hành cùng các doanh nghiệp trong việc lựa chọn, sử dụng và duy trì thiết bị văn phòng.\nChúng tôi hướng đến sự ổn định trong vận hành, giá cả cạnh tranh, minh bạch trong giao dịch và trách nhiệm trong từng dịch vụ.',
     products: ['Máy photocopy', 'Máy in', 'Máy scan', 'Máy tính', 'Vật tư, linh kiện'],
   },
   back: {
     photo: asset('/covers/anh-tri-an.jpg'),
     title: 'Tri ân khách hàng',
     ribbon: 'Chân thành cảm ơn Quý khách đã tin tưởng đồng hành cùng Copiers Việt Nam',
-    body: 'Từ năm 2015 đến nay, sự tin tưởng và ủng hộ của Quý khách hàng luôn là động lực để Copiers Việt Nam không ngừng nâng cao chất lượng dịch vụ mua bán, cho thuê, sửa chữa, bảo trì và tư vấn thiết bị văn phòng. Chúng tôi trân trọng từng cơ hội được đồng hành cùng các doanh nghiệp trên hành trình vận hành hiệu quả, ổn định và tiết kiệm chi phí.',
+    body: 'Từ năm 2015 đến nay, sự tin tưởng và ủng hộ của Quý khách hàng luôn là động lực để Copiers Việt Nam không ngừng nâng cao chất lượng dịch vụ mua bán, cho thuê, sửa chữa, bảo trì và tư vấn thiết bị văn phòng.\nChúng tôi trân trọng từng cơ hội được đồng hành cùng các doanh nghiệp trên hành trình vận hành hiệu quả, ổn định và tiết kiệm chi phí.',
     quote: 'Sự hài lòng của Quý khách là giá trị bền vững của Copiers Việt Nam.',
-    thanks: 'Xin trân trọng cảm ơn!',
+    thanks: 'Xin chân thành cảm ơn!',
   },
 }
 
 /** Khoảng trống thân trang (bản ngang): dưới header, trên footer (footer bắt đầu ở y = 769) */
-const BODY_TOP = 144
+const BODY_TOP = 184 // ngay dưới header (HEADER_Y 78 + cao 100 + khe 6)
 const BODY_BOTTOM = 769
 /** Bìa trước: vùng của cột phải "Về Copiers Việt Nam" (mép trên tiêu đề → đáy dải sản phẩm) */
 const RIGHT_TOP = 240
@@ -87,6 +88,44 @@ function Photo({ src, w, h, radius = 18 }: { src: string; w: number; h: number; 
     >
       <img src={src} alt="" draggable={false} className="h-full w-full object-cover select-none" style={{ borderRadius: radius - 5 }} />
     </div>
+  )
+}
+
+/** Tách chữ theo dấu \n thành các đoạn riêng (mỗi đoạn xuống dòng, không chừa khoảng cách giữa 2 đoạn) */
+function splitParas(text: string) {
+  return text.split('\n').map((line, i) => (
+    <span key={i} className="block">
+      {line}
+    </span>
+  ))
+}
+
+/**
+ * Tiêu đề lớn của trang bìa ("Về Copiers Việt Nam", "Tri ân khách hàng"): chữ chuyển màu trái → phải,
+ * gạch cam mảnh dưới `underlineWords` chữ đầu. `after`: hình trang trí đứng ngay sau chữ cuối (vd. con dê).
+ */
+function CoverHeading({ text, underlineWords = 2, after }: { text: string; underlineWords?: number; after?: ReactNode }) {
+  const words = text.split(' ')
+  const head = words.slice(0, underlineWords).join(' ')
+  const rest = words.slice(underlineWords).join(' ')
+  return (
+    <h1 className="relative leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: HEADING_SIZE, paddingBottom: 10 }}>
+      {/* Cả tiêu đề tô chung 1 dải màu trái → phải */}
+      <span style={HEADING_GRADIENT}>{text}</span>
+      {/* Gạch cam mảnh dưới các chữ đầu. Nằm ở lớp riêng (chữ trong suốt, trùng vị trí chữ thật) vì phần tô màu
+          chữ bằng background-clip sẽ che mất thanh gạch nếu đặt bên trong. Gạch đậm ở đầu, nhạt dần về cuối */}
+      <span aria-hidden className="pointer-events-none absolute top-0 left-0 whitespace-nowrap text-transparent select-none">
+        <span className="relative">
+          {head}
+          <span
+            className="absolute left-0 rounded-full"
+            style={{ bottom: -4, width: '100%', height: 3, background: 'linear-gradient(90deg,#ea580c 0%,#f97316 65%,rgba(249,115,22,0.25) 100%)' }}
+          />
+        </span>
+        {rest && ` ${rest}`}
+        {after}
+      </span>
+    </h1>
   )
 }
 
@@ -213,14 +252,34 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
             y={BODY_TOP}
             style={{ width: 478, height: BODY_BOTTOM - BODY_TOP, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
           >
-            {/* Khối 1: Chúc Mừng Năm Mới (ảnh 2062 × 474) */}
-            <img
-              src={asset(`/gallery/${encodeURIComponent('Chúc Mừng Năm Mới Đỏ Rực.png')}`)}
-              alt="Chúc Mừng Năm Mới"
-              draggable={false}
-              className="mx-auto block select-none"
-              style={{ width: 360, height: 'auto' }}
-            />
+            {/* Khối 1: Chúc Mừng Năm Mới (ảnh 2062 × 474) + 2 chùm pháo hoa trang trí */}
+            <div className="relative mx-auto" style={{ width: 360 }}>
+              {/* Pháo hoa trái (public/brand/phaohoa2.png): sát mép trái trang, ngang đầu chữ "Chúc", cách logo ~27px */}
+              <img
+                src={asset('/brand/phaohoa2.png')}
+                alt=""
+                aria-hidden
+                draggable={false}
+                className="pointer-events-none absolute select-none"
+                style={{ left: -71, top: 2, width: 66, height: 'auto', maxWidth: 'none' }}
+              />
+              <img
+                src={asset(`/gallery/${encodeURIComponent('Chúc Mừng Năm Mới Đỏ Rực.png')}`)}
+                alt="Chúc Mừng Năm Mới"
+                draggable={false}
+                className="relative block select-none"
+                style={{ width: 360, height: 'auto' }}
+              />
+              {/* Pháo hoa phải (public/brand/phaohoa1.png): ngay sau chữ "Mới", thấp hơn một chút */}
+              <img
+                src={asset('/brand/phaohoa1.png')}
+                alt=""
+                aria-hidden
+                draggable={false}
+                className="pointer-events-none absolute select-none"
+                style={{ left: 355, top: 47, width: 50, height: 'auto', maxWidth: 'none' }}
+              />
+            </div>
             {/* Khối 2: 2027 (ảnh public/brand/year2.png, 1875 × 589) */}
             <img
               src={asset('/brand/year2.png')}
@@ -250,29 +309,27 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
               </div>
             </div>
           </At>
-          {/* Cột phải: nằm gọn trong vùng y 240 → 630 (dưới cành mai, trên phần sóng cam của ảnh nền).
-              4 khối (tiêu đề · đoạn văn · 5 ô dịch vụ · dải sản phẩm) dàn đều: khoảng cách giữa các khối bằng nhau */}
-          <At x={538} y={RIGHT_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538, height: RIGHT_BOTTOM - RIGHT_TOP }}>
-            <div className="flex h-full flex-col justify-between">
-              <h1 className="relative leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: HEADING_SIZE, paddingBottom: 10 }}>
-                {/* Cả tiêu đề tô chung 1 dải màu trái → phải */}
-                <span style={HEADING_GRADIENT}>
-                  {t.front.titleLead} {t.front.titleMain.split(' ')[0]}{' '}
-                  {t.front.titleMain.split(' ').slice(1).join(' ')}
-                </span>
-                {/* Gạch cam mảnh chỉ dưới "Về Copiers". Nằm ở lớp riêng (chữ trong suốt, trùng vị trí chữ thật) vì phần tô màu
-                    chữ bằng background-clip sẽ che mất thanh gạch nếu đặt bên trong. Gạch đậm ở đầu, nhạt dần về cuối */}
-                <span aria-hidden className="pointer-events-none absolute top-0 left-0 whitespace-nowrap text-transparent select-none">
-                  <span className="relative">
-                    {t.front.titleLead} {t.front.titleMain.split(' ')[0]}
-                    <span
-                      className="absolute left-0 rounded-full"
-                      style={{ bottom: -4, width: '100%', height: 3, background: 'linear-gradient(90deg,#ea580c 0%,#f97316 65%,rgba(249,115,22,0.25) 100%)' }}
-                    />
-                  </span>
-                </span>
-              </h1>
-              <Paragraph fontSize={15.5} bar={false}>{t.front.body}</Paragraph>
+          {/* Cột phải: bắt đầu ở y 240, nằm trên phần sóng cam của ảnh nền (không quá RIGHT_BOTTOM).
+              3 khối cách đều nhau 30px: (tiêu đề + đoạn văn sát nhau 12px) · 5 ô dịch vụ · dải sản phẩm */}
+          <At x={538} y={RIGHT_TOP} style={{ width: DESIGN.desktop.w - PAGE_PAD - 538, maxHeight: RIGHT_BOTTOM - RIGHT_TOP }}>
+            <div className="flex flex-col gap-[30px]">
+              {/* Tiêu đề + đoạn mô tả đi liền nhau */}
+              <div className="flex flex-col gap-[12px]">
+              <CoverHeading
+                text={`${t.front.titleLead} ${t.front.titleMain}`}
+                after={
+                  /* Con dê (năm Đinh Mùi 2027, public/brand/1_orange.png): đứng ngay sau chữ "Nam", chân ngang chân tiêu đề */
+                  <img
+                    src={asset('/brand/1_orange.png')}
+                    alt=""
+                    draggable={false}
+                    className="absolute select-none"
+                    style={{ left: 'calc(100% + 22px)', bottom: -2, width: 110, height: 'auto', maxWidth: 'none' }}
+                  />
+                }
+              />
+              <Paragraph fontSize={15.5} bar={false}>{splitParas(t.front.body)}</Paragraph>
+              </div>
               <ServiceCards size={100} />
               <ProductPill fontSize={14} />
             </div>
@@ -289,10 +346,11 @@ function DesktopCover({ cover }: { cover: 'front' | 'back' }) {
           >
             <div className="grid items-stretch" style={{ gridTemplateColumns: `${LEFT_W}px ${RIGHT_W}px`, columnGap: COL_GAP }}>
               <div className="flex flex-col justify-between gap-5">
-                <h1 className="leading-none font-extrabold tracking-tight text-brand-500" style={{ fontSize: HEADING_SIZE }}>
-                  <span style={HEADING_GRADIENT}>{t.back.title}</span>
-                </h1>
-                <Paragraph fontSize={15.5}>{t.back.body}</Paragraph>
+                {/* Tiêu đề + đoạn mô tả đi liền nhau (cùng kiểu với "Về Copiers Việt Nam" ở bìa trước, không có con dê) */}
+                <div className="flex flex-col gap-[12px]">
+                  <CoverHeading text={t.back.title} />
+                  <Paragraph fontSize={15.5} bar={false}>{splitParas(t.back.body)}</Paragraph>
+                </div>
                 <QuoteServicesCard size={100} />
                 <ProductPill fontSize={14} />
               </div>
@@ -331,7 +389,7 @@ function MobileCover({ cover }: { cover: 'front' | 'back' }) {
               <span style={{ color: NAVY }}>{t.front.titleLead} </span>
               <span className="text-brand-500">{t.front.titleMain}</span>
             </h1>
-            <Paragraph fontSize={11.5}>{t.front.body}</Paragraph>
+            <Paragraph fontSize={11.5}>{splitParas(t.front.body)}</Paragraph>
             <ServiceCards size={68} />
           </>
         ) : (
@@ -339,7 +397,7 @@ function MobileCover({ cover }: { cover: 'front' | 'back' }) {
             <h1 className="leading-none font-extrabold text-brand-500" style={{ fontSize: 25 }}>
               {t.back.title}
             </h1>
-            <Paragraph fontSize={11}>{t.back.body}</Paragraph>
+            <Paragraph fontSize={11}>{splitParas(t.back.body)}</Paragraph>
             <QuotePill fontSize={10} />
             <Thanks fontSize={15} />
           </>

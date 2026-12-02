@@ -26,8 +26,8 @@ const SIZES = {
   desktopCompact: { title: 34, en: 22, head: 18, num: 26, lunar: 14, holiday: 11 },
   mobile: { title: 26, en: 15, head: 13, num: 22, lunar: 11, holiday: 8.5 },
 }
-/** Chiều cao 1 hàng ngày (px) ở bản ngang */
-const ROW_H = 98.6
+/** Chiều cao 1 hàng ngày (px) ở bản ngang (tháng ≤ 5 hàng): 5 hàng + hàng thứ khớp đúng chiều cao cột phải (501px) */
+const ROW_H = 92.2
 type Size = (typeof SIZES)['desktop']
 
 function headerColor(i: number): string {

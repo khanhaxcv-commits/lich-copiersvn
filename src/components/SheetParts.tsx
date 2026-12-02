@@ -3,7 +3,7 @@
  * Dùng cho ảnh nền trang tháng (template/Artwork.tsx) và trang bìa (components/Cover.tsx).
  */
 import type { CSSProperties, ReactNode } from 'react'
-import { DESIGN, PAGE_PAD } from '../lib/design'
+import { DESIGN, HEADER_Y, PAGE_PAD } from '../lib/design'
 import { BRAND } from '../brand'
 import { ClockIcon, GlobeIcon, MailIcon, PhoneIcon, PinIcon, TaxIcon } from './icons'
 import { asset } from '../lib/asset'
@@ -84,7 +84,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = false }: { pad?: numb
     /* 3 cột: logo | tên công ty | năm 2027. Hai cột ngoài cùng rộng 1fr nên tên công ty luôn nằm đúng giữa trang */
     <At
       x={pad}
-      y={38}
+      y={HEADER_Y}
       style={{
         width: DESIGN.desktop.w - pad * 2,
         height: 100,
@@ -99,7 +99,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = false }: { pad?: numb
       </div>
       <CompanyCentered />
       <div className="relative flex justify-end">
-        {/* Cành mai + đèn lồng: bám góc phải trên của trang */}
+        {/* Cành mai + đèn lồng: bám góc phải của header. top -80: ảnh cao 160px → tâm ảnh trùng tâm header (cân giữa theo chiều dọc) */}
         <img
           src={asset('/brand/Yellow%20Apricot%20Blossoms%20with%20Red%20Lanterns.png')}
           alt=""
@@ -108,7 +108,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = false }: { pad?: numb
           style={
             showYear
               ? { height: 'auto', width: 237, right: -49, top: 19, maxWidth: 'none', zIndex: 1 }
-              : { height: 'auto', width: 248, right: -49, top: -69, maxWidth: 'none', zIndex: 1 }
+              : { height: 'auto', width: 248, right: -49, top: -80, maxWidth: 'none', zIndex: 1 }
           }
         />
         {showYear && (

@@ -16,6 +16,9 @@ interface Box {
 /** Lề trái/phải của nội dung tờ lịch (px, bản ngang): mọi khối dùng chung để hai bên đối xứng */
 export const PAGE_PAD = 20
 
+/** Mép trên của header (logo · tên công ty). Đặt thấp (78px) để lỗ đục đóng lò xo khi in không làm rách logo */
+export const HEADER_Y = 78
+
 /** Lề trái/phải riêng của trang tháng (hẹp hơn để lịch + cột phải rộng hơn) */
 export const MONTH_PAD = PAGE_PAD
 
@@ -25,8 +28,9 @@ export const DESIGN: Record<'desktop' | 'mobile', { w: number; h: number; sides:
     w: 1114,
     h: 849, // 21 × 16 cm (khổ in ngang)
     sides: {
-      front: { calendar: { x: MONTH_PAD, y: 162, w: 700, h: 597.4 } },
-      back: { calendar: { x: MONTH_PAD, y: 162, w: 700, h: 597.4 } },
+      // Lịch bắt đầu dưới header (HEADER_Y + 100 + khe 16) và kết thúc ở 759.4 (trên footer)
+      front: { calendar: { x: MONTH_PAD, y: 194, w: 700, h: 565.4 } },
+      back: { calendar: { x: MONTH_PAD, y: 194, w: 700, h: 565.4 } },
     },
   },
   /** Lịch dọc (điện thoại) — không có mặt sau, dùng lại mặt trước */

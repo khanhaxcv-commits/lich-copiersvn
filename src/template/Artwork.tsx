@@ -68,6 +68,10 @@ const RIGHT_GAP = 16
 /** Cột phải (ảnh sản phẩm / ghi chú): bắt đầu sau khung lịch + khe RIGHT_GAP, kết thúc cách mép phải đúng MONTH_PAD */
 const RIGHT_X = DESIGN.desktop.sides.front.calendar.x + DESIGN.desktop.sides.front.calendar.w + RIGHT_GAP
 const RIGHT_W = DESIGN.desktop.w - MONTH_PAD - RIGHT_X
+/** Cột phải thẳng hàng với lưới lịch: mép trên = mép trên lưới (dưới dải tiêu đề tháng cao 64.4px), mép dưới = đáy khung lịch */
+const CAL = DESIGN.desktop.sides.front.calendar
+const RIGHT_Y = CAL.y + 64.4
+const RIGHT_H = CAL.y + CAL.h - RIGHT_Y
 
 function DesktopArtwork({ side, month }: { side: Side; month: number }) {
   const { w, h } = DESIGN.desktop
@@ -80,12 +84,12 @@ function DesktopArtwork({ side, month }: { side: Side; month: number }) {
 
       {/* Mặt trước: ảnh sản phẩm · Mặt sau: khung ghi chú (thẳng hàng với lưới lịch) */}
       {side === 'front' ? (
-        <At x={RIGHT_X} y={226.4}>
-          <ProductCard w={RIGHT_W} h={533} month={month} />
+        <At x={RIGHT_X} y={RIGHT_Y}>
+          <ProductCard w={RIGHT_W} h={RIGHT_H} month={month} />
         </At>
       ) : (
-        <At x={RIGHT_X} y={226.4}>
-          <NotesPanel w={RIGHT_W} h={533} headerH={38} lineGap={40} fontSize={20} />
+        <At x={RIGHT_X} y={RIGHT_Y}>
+          <NotesPanel w={RIGHT_W} h={RIGHT_H} headerH={38} lineGap={40} fontSize={20} />
         </At>
       )}
 

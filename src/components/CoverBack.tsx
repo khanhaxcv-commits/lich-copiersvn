@@ -133,8 +133,8 @@ const COLUMNS_TRI_AN_SAU: Column[] = [
 const GAP = 12
 /** Viền trắng quanh mỗi ảnh (px) */
 const BORDER = 5
-/** Vùng thân trang dành cho lưới ảnh: dưới header, trên footer */
-const AREA_TOP = 144
+/** Vùng thân trang dành cho lưới ảnh: dưới header (HEADER_Y 78 + cao 100 + khe 6), trên footer */
+const AREA_TOP = 184
 const AREA_BOTTOM = 757
 
 /**
@@ -254,15 +254,21 @@ export function photoGridHeight(columns: Column[], width: number, gap = GAP) {
 export function CoverBack({ layout = 'a' }: { layout?: 'a' | 'b' | 'team' | 'tri-an' }) {
   const COLUMNS = { a: COLUMNS_A, b: COLUMNS_B, team: COLUMNS_TEAM, 'tri-an': COLUMNS_TRI_AN_SAU }[layout]
   const { w, h } = DESIGN.desktop
-  const gridW = w - PAGE_PAD * 2
+  // Lưới rộng hết lề trang; nếu cao quá vùng thân trang thì thu nhỏ bề ngang (căn giữa) cho vừa
+  const avail = AREA_BOTTOM - AREA_TOP
+  let gridW = w - PAGE_PAD * 2
+  for (let i = 0; i < 3 && photoGridHeight(COLUMNS, gridW) > avail; i++) {
+    gridW = Math.floor((gridW * avail) / photoGridHeight(COLUMNS, gridW))
+  }
   const H = photoGridHeight(COLUMNS, gridW)
+  const left = (w - gridW) / 2
   // Lưới nằm giữa vùng thân trang theo chiều dọc
-  const top = AREA_TOP + Math.max(0, (AREA_BOTTOM - AREA_TOP - H) / 2)
+  const top = AREA_TOP + Math.max(0, (avail - H) / 2)
   return (
     <div className="relative overflow-hidden rounded-2xl bg-white" style={{ width: w, height: h }}>
       <DesktopBackground image />
       <DesktopHeader />
-      <div className="absolute" style={{ left: PAGE_PAD, top }}>
+      <div className="absolute" style={{ left, top }}>
         <PhotoGrid columns={COLUMNS} width={gridW} />
       </div>
       <DesktopFooter onImage />
