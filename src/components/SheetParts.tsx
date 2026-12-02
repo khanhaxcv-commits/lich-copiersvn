@@ -99,7 +99,8 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = false }: { pad?: numb
       </div>
       <CompanyCentered />
       <div className="relative flex justify-end">
-        {/* Cành mai + đèn lồng: bám góc phải của header. top -80: ảnh cao 160px → tâm ảnh trùng tâm header (cân giữa theo chiều dọc) */}
+        {/* Cành mai + đèn lồng (rộng 212px, cao ≈137px): nhánh mọc ra từ mép phải tờ lịch (right -49 = lề trang + 2.5px);
+            top 0 + translateY(-50%): tâm ảnh trùng tâm header (căn giữa theo chiều dọc, đổi cỡ ảnh vẫn giữa) */}
         <img
           src={asset('/brand/Yellow%20Apricot%20Blossoms%20with%20Red%20Lanterns.png')}
           alt=""
@@ -108,7 +109,7 @@ export function DesktopHeader({ pad = PAGE_PAD, showYear = false }: { pad?: numb
           style={
             showYear
               ? { height: 'auto', width: 237, right: -49, top: 19, maxWidth: 'none', zIndex: 1 }
-              : { height: 'auto', width: 248, right: -49, top: -80, maxWidth: 'none', zIndex: 1 }
+              : { height: 'auto', width: 212, right: -49, top: 0, transform: 'translateY(-50%)', maxWidth: 'none', zIndex: 1 }
           }
         />
         {showYear && (
