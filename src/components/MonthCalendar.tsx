@@ -21,10 +21,9 @@ const EN_MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ]
 
-/** Cỡ chữ (px) theo bố cục; tháng 6 hàng dùng cỡ nhỏ hơn để vừa ô. */
+/** Cỡ chữ (px) theo bố cục; mọi tháng (kể cả tháng 6 hàng) dùng chung một cỡ chữ. */
 const SIZES = {
   desktop: { title: 34, en: 22, head: 18, num: 30, lunar: 16, holiday: 12 },
-  desktopCompact: { title: 34, en: 22, head: 18, num: 26, lunar: 14, holiday: 11 },
   mobile: { title: 26, en: 15, head: 13, num: 22, lunar: 11, holiday: 8.5 },
 }
 /** Chiều cao 1 hàng ngày (px) ở bản ngang (tháng ≤ 5 hàng): 5 hàng + hàng thứ (2 dòng: Thứ 2 / Mon, cao 46px) khớp đúng chiều cao cột phải (524px) */
@@ -93,7 +92,7 @@ function Cell({ cell, col, size }: { cell: DayCell; col: number; size: Size }) {
 
   return (
     <div
-      className={`relative flex min-h-0 flex-col items-center justify-start overflow-hidden border-b border-stone-200 px-px pt-[7px] text-center ${border}`}
+      className={`relative flex min-h-0 flex-col items-center justify-start overflow-hidden border-b border-stone-200 px-px pt-[3px] text-center ${border}`}
     >
       <div className="flex flex-col items-center gap-0.5">
         <span
@@ -103,7 +102,7 @@ function Cell({ cell, col, size }: { cell: DayCell; col: number; size: Size }) {
           {cell.day}
         </span>
         <span
-          className={`leading-tight ${
+          className={`leading-none ${
             lunarFirst ? 'font-semibold text-brand-600' : 'text-stone-500'
           }`}
           style={{ fontSize: size.lunar }}
@@ -170,7 +169,7 @@ export function MonthCalendar({
   const desktop = variant === 'desktop'
   // Desktop: chiều cao mỗi hàng cố định (như tháng 5 hàng); tháng 4 hàng thì khung lịch ngắn lại
   const fixedRows = desktop && data.weeks.length <= 5
-  const size = desktop ? (data.weeks.length > 5 ? SIZES.desktopCompact : SIZES.desktop) : SIZES.mobile
+  const size = desktop ? SIZES.desktop : SIZES.mobile
 
   return (
     <div className="flex h-full w-full flex-col select-none">
